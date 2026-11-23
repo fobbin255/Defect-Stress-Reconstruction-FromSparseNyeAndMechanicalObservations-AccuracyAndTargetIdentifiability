@@ -1,0 +1,420 @@
+{
+  "exhibits": {
+    "mode": "saved",
+    "tables": {
+      "main": [
+        {
+          "number": 1,
+          "kind": "literature comparison",
+          "rows": 5
+        },
+        {
+          "number": 2,
+          "rows": 6,
+          "matches_reference": true
+        },
+        {
+          "number": 3,
+          "rows": 3,
+          "matches_reference": true
+        },
+        {
+          "number": 4,
+          "rows": 3,
+          "matches_reference": true
+        },
+        {
+          "number": 5,
+          "rows": 6,
+          "matches_reference": true
+        },
+        {
+          "number": 6,
+          "rows": 8,
+          "matches_reference": true
+        },
+        {
+          "number": 7,
+          "rows": 14,
+          "matches_reference": true
+        },
+        {
+          "number": 8,
+          "rows": 6,
+          "matches_reference": true
+        }
+      ],
+      "supplement": [
+        {
+          "number": 1,
+          "rows": 30,
+          "matches_reference": true
+        },
+        {
+          "number": 2,
+          "rows": 7,
+          "matches_reference": true
+        },
+        {
+          "number": 3,
+          "rows": 7,
+          "matches_reference": true
+        },
+        {
+          "number": 4,
+          "rows": 7,
+          "matches_reference": true
+        },
+        {
+          "number": 5,
+          "rows": 7,
+          "matches_reference": true
+        },
+        {
+          "number": 6,
+          "rows": 7,
+          "matches_reference": true
+        },
+        {
+          "number": 7,
+          "rows": 7,
+          "matches_reference": true
+        },
+        {
+          "number": 8,
+          "rows": 18,
+          "matches_reference": true
+        },
+        {
+          "number": 9,
+          "rows": 42,
+          "matches_reference": true
+        },
+        {
+          "number": 10,
+          "rows": 7,
+          "matches_reference": true
+        },
+        {
+          "number": 11,
+          "rows": 7,
+          "matches_reference": true
+        },
+        {
+          "number": 12,
+          "rows": 20,
+          "matches_reference": true
+        },
+        {
+          "number": 13,
+          "rows": 10,
+          "matches_reference": true
+        },
+        {
+          "number": 14,
+          "rows": 4,
+          "matches_reference": true
+        },
+        {
+          "number": 15,
+          "rows": 4,
+          "matches_reference": true
+        },
+        {
+          "number": 16,
+          "rows": 4,
+          "matches_reference": true
+        },
+        {
+          "number": 17,
+          "rows": 6,
+          "matches_reference": true
+        },
+        {
+          "number": 18,
+          "rows": 5,
+          "matches_reference": true
+        },
+        {
+          "number": 19,
+          "rows": 2,
+          "matches_reference": true
+        },
+        {
+          "number": 20,
+          "rows": 2,
+          "matches_reference": true
+        },
+        {
+          "number": 21,
+          "rows": 7,
+          "matches_reference": true
+        },
+        {
+          "number": 22,
+          "rows": 42,
+          "matches_reference": true
+        },
+        {
+          "number": 23,
+          "rows": 9,
+          "matches_reference": true
+        },
+        {
+          "number": 24,
+          "rows": 11,
+          "matches_reference": true
+        },
+        {
+          "number": 25,
+          "rows": 69,
+          "matches_reference": true
+        },
+        {
+          "number": 26,
+          "rows": 3,
+          "matches_reference": true
+        },
+        {
+          "number": 27,
+          "rows": 15,
+          "matches_reference": true
+        },
+        {
+          "number": 28,
+          "rows": 20,
+          "matches_reference": true
+        },
+        {
+          "number": 29,
+          "rows": 7,
+          "matches_reference": true
+        }
+      ]
+    },
+    "figure_files": [
+      "main/figures/problem.pdf",
+      "main/figures/nye_increment.pdf",
+      "main/figures/reconstruction_cases_lower.pdf",
+      "main/figures/source_lower.pdf",
+      "main/figures/reconstruction_cases_higher.pdf",
+      "main/figures/source_higher.pdf",
+      "main/figures/fit_vs_field_error.pdf",
+      "main/figures/kinematics.pdf",
+      "main/figures/training_order.pdf",
+      "main/figures/uncertainty_design.pdf",
+      "main/figures/nullspace.pdf",
+      "supplement/figures/capacity.pdf",
+      "supplement/figures/ablations.pdf",
+      "supplement/figures/shifted_sources.pdf",
+      "supplement/figures/stress_intervals.pdf"
+    ],
+    "numerical": {
+      "baseline": 2295,
+      "budgets": 342,
+      "restarts": 38,
+      "b1_exact": 114,
+      "budget_summary_groups": 84,
+      "b3_sensitive": 15,
+      "b3_main_sensitive": 3,
+      "b3_poor_fits": 9
+    }
+  },
+  "figures": {
+    "main/figures/problem.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "02598b8d292b2850f2869321f0f83debf1d42e3f87fd2e8c22318b4fd9641497",
+      "rebuilt_sha256": "dfe729510a2ed5ab02b6cf9c0079e1a41c0c9aede36f06dc2f334cac38a21d09"
+    },
+    "main/figures/nye_increment.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "b9290525b979be5c793c3329db35daefa289700962a80eed388bb517d079e0dd",
+      "rebuilt_sha256": "ebcebe1697229b53f0d7ac742c86b46c1b544362a56cf4baa03be86abb091db7"
+    },
+    "main/figures/reconstruction_cases_lower.pdf": {
+      "pdf_sha256_equal": true,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "3fa6a281580b9b5c1a070f23b5d417fa9c830d6d3b6b0beeb96225099a1269e9",
+      "rebuilt_sha256": "3fa6a281580b9b5c1a070f23b5d417fa9c830d6d3b6b0beeb96225099a1269e9"
+    },
+    "main/figures/source_lower.pdf": {
+      "pdf_sha256_equal": true,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "d0c54930a26def17103cc2cf16b1b9db2b8226e9d6b580886b93e4e59190337a",
+      "rebuilt_sha256": "d0c54930a26def17103cc2cf16b1b9db2b8226e9d6b580886b93e4e59190337a"
+    },
+    "main/figures/reconstruction_cases_higher.pdf": {
+      "pdf_sha256_equal": true,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "d6994b8f2ed77beab583019ccff2c4f3d31eb76fe555a114d733675424e62ff1",
+      "rebuilt_sha256": "d6994b8f2ed77beab583019ccff2c4f3d31eb76fe555a114d733675424e62ff1"
+    },
+    "main/figures/source_higher.pdf": {
+      "pdf_sha256_equal": true,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "928ba59a42ae34e153ceccfea79eeff43fe95d89c4d097b07abf66142095893e",
+      "rebuilt_sha256": "928ba59a42ae34e153ceccfea79eeff43fe95d89c4d097b07abf66142095893e"
+    },
+    "main/figures/fit_vs_field_error.pdf": {
+      "pdf_sha256_equal": true,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "1f0349b77f9c2bb761c7866f0e7c17a1f6bbc21e6ec57a99b0f059d0b2bfd1ff",
+      "rebuilt_sha256": "1f0349b77f9c2bb761c7866f0e7c17a1f6bbc21e6ec57a99b0f059d0b2bfd1ff"
+    },
+    "main/figures/kinematics.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "a9283536c9b4bb518af91802a2eb3c99ee2962a55d377214952135d06559913a",
+      "rebuilt_sha256": "96f685fc613ae891e82cd648fb7a1c40925be827c2e2267051f2bfbc5ff9cf38"
+    },
+    "main/figures/training_order.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": false,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "661c5078147dcb3fb488588f4c50d0c702fef958a75b895355459e6fa17468d5",
+      "rebuilt_sha256": "dc5a92b3e72029ca0a35e86e557df175d5c3f375ba04f3d811ea144787c7ecf0"
+    },
+    "main/figures/uncertainty_design.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "a58589ef196474d7892c54e98eb30fe7dc4dfe7ed4b27fc7d149758e55d9f90e",
+      "rebuilt_sha256": "e9064c7baa5a249ffa65b306c7ccc9f81dec1ab7720943107ca401068610f7c3"
+    },
+    "main/figures/nullspace.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "a32ea5a7eeceaa674ed781ab1e4249c21f2c8d5c0abb7a97750745da9456e82f",
+      "rebuilt_sha256": "9740ed01f1492252533327536fd2a53af5cb3ba5a43aba40bd5c3e424f041739"
+    },
+    "supplement/figures/capacity.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": false,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "a76851cccc158ea678498b045e1a51f43f00c40267f446723f25899cc2be98ee",
+      "rebuilt_sha256": "0b0ae899414724566e2b79af539dbaeef7f796244d791a2274346ec8cb3d5807",
+      "plotted_coordinates": 210,
+      "max_axes_fraction_difference": 5.76162684229331e-09
+    },
+    "supplement/figures/ablations.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "10b03cee4ebc48a20b4be4723cb0b01eafad445156a0e45a6c7dd71c7e67f0df",
+      "rebuilt_sha256": "d7fff5d2044e8fbc26b0400a6a5aed6127dce5b7130dab746492cf30a7bdd98f"
+    },
+    "supplement/figures/shifted_sources.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": false,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "0614176f06d19a9da92e32263c8b9d1f67304cbbc24610a1cdc5d94152c1ce40",
+      "rebuilt_sha256": "005f5635be7ce6ca3ab871314db377c92619c3d85a9eed3d658ae66805c4e3d1",
+      "plotted_coordinates": 210,
+      "max_axes_fraction_difference": 4.79913159212586e-09
+    },
+    "supplement/figures/stress_intervals.pdf": {
+      "pdf_sha256_equal": false,
+      "drawing_stream_equal": true,
+      "text_equal": true,
+      "drawing_operator_sequence_equal": true,
+      "reference_sha256": "58a921313eae19fd5649ad98d4c83fb9eb6eb7b44374eaebac418667228bdcde",
+      "rebuilt_sha256": "b89fb04b82b56695f3d29eb2ceb213a05a20a0d67314bbca879fcf0e026f4d57"
+    }
+  },
+  "figure7": {
+    "reference": [
+      {
+        "mechanical_count": 10,
+        "statistics": 12,
+        "max_absolute_plot_error": 5.487526877345772e-09,
+        "upper_limit_from_pdf": 2.0546865768832885,
+        "maximum_interval_endpoint": 1.967069702985684
+      },
+      {
+        "mechanical_count": 45,
+        "statistics": 12,
+        "max_absolute_plot_error": 2.2913930752821443e-09,
+        "upper_limit_from_pdf": 0.5499999983820256,
+        "maximum_interval_endpoint": 0.4752148110529354
+      }
+    ],
+    "rebuilt": [
+      {
+        "mechanical_count": 10,
+        "statistics": 12,
+        "max_absolute_plot_error": 5.223372068208221e-09,
+        "upper_limit_from_pdf": 2.0546865796271,
+        "maximum_interval_endpoint": 1.967069702985684
+      },
+      {
+        "mechanical_count": 45,
+        "statistics": 12,
+        "max_absolute_plot_error": 1.920137604471961e-09,
+        "upper_limit_from_pdf": 0.5500000006475004,
+        "maximum_interval_endpoint": 0.4752148110529354
+      }
+    ],
+    "identical_reference_graphics_stream_in_manuscript_page": 13,
+    "rebuilt_graphics_stream_in_manuscript_page": 13
+  },
+  "table8": {
+    "number": 8,
+    "rows": 6,
+    "matches_reference": true
+  },
+  "table8_pdf": {
+    "page": 15,
+    "groups": 6,
+    "cells": 24,
+    "statistics": 72,
+    "daggers": 2,
+    "caption_sample_extrema": true
+  },
+  "supplement_budget_tables_pdf": {
+    "S26": {
+      "page": 13,
+      "rows": 3,
+      "daggers": 0
+    },
+    "S27": {
+      "page": 13,
+      "rows": 15,
+      "daggers": 3
+    }
+  },
+  "documents": {
+    "main": {
+      "pages": 23,
+      "normalized_page_text_equal": true
+    },
+    "supplement": {
+      "pages": 15,
+      "normalized_page_text_equal": true
+    }
+  }
+}

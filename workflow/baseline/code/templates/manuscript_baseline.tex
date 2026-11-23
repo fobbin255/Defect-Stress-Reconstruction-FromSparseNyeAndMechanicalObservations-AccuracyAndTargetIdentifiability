@@ -1,0 +1,157 @@
+\documentclass[preprint,11pt]{elsarticle}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,geometry,placeins}
+\newsavebox{\tablebox}
+\geometry{margin=25mm}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,hypertexnames=false}
+\begin{document}\begin{frontmatter}
+\title{Conditional defect-stress recovery from sparse Nye and mechanical observations}
+\author{Zihang Bin}
+\address{Department of Materials Science and Engineering, University of Toronto; Corresponding author: zihang.bin@mail.utoronto.ca; ORCID: 0009-0000-4962-0444}
+\begin{abstract}
+@@ABSTRACT@@
+\end{abstract}
+\begin{keyword}physics-informed neural network \sep Nye tensor \sep inverse elasticity \sep dislocation stress \sep experimental design\end{keyword}
+\end{frontmatter}
+\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.96\linewidth]{figures/problem.pdf}
+\refstepcounter{figure}\label{fig:problem}\par\smallskip\raggedright\small
+\textbf{Figure \thefigure.} Problem setting and source-to-stress coupling. AD denotes automatic differentiation. The schematic uses Matplotlib plotting primitives.
+\end{minipage}
+\section{Introduction}
+Reconstructing defect stress from sparse dislocation information requires completing a source field and propagating it through elasticity. These tasks have different identifiability requirements: a source direction may strongly affect incompatibility while producing little stress. This study asks when sparse Nye observations improve the stress target, how neural and linear source representations complete the unobserved directions, and under what conditions the ranking among those completions changes.
+
+Nye's geometrical description and Kr\"oner's continuum treatment provide the dislocation-theory setting \cite{r1,r2}. Dislocation field theory, geometrically necessary dislocations and crystal plasticity establish the relation between spatially distributed defects and mechanical response \cite{r3,r4,r5,r7,r8}. Eigenstrain mechanics supplies a complementary description \cite{r6}. Variational eigenstrain reconstruction from incomplete mechanical measurements predates neural inverse methods \cite{r41}. Recent analysis of inverse eigenstrain problems characterizes non-uniqueness and range--null decompositions \cite{r37}. This formulation builds on these inverse-source and null-space foundations.
+
+PINNs provide established formulations for forward and inverse problems \cite{r17,r18,r23}, including solid-mechanics inversion \cite{r19} and general differential-equation software \cite{r20}. Zhang et al. identify internal void/inclusion geometry and inclusion properties from mechanical measurements \cite{r42}. Here the unknown is a distributed plastic source observed through Nye density and mechanics. PINN conditioning and optimization behavior depend on representation and loss scaling \cite{r21,r22,r40}. The method assigns the neural representation to the plastic potential and eliminates the elastic coefficients through fixed linear projections. The inc--Nye relation links the measured source branch and the mechanical branch. This arrangement separates source completion from enforcement of elastic equilibrium.
+
+The methodological contribution is this explicit potential--Nye--elastic coupling and its target-specific evaluation. A common source metric permits a controlled comparison with two polynomial capacities and three regularization geometries \cite{r27,r28,r29,r30,r31}. The principal experiment measures the marginal value of adding Nye data to the same mechanical observations. Kinematic misspecification and training-order controls probe the coupling, and a prospective design experiment connects ensemble covariance with observed stress-error changes \cite{r32,r33,r34,r35,r36}. Table~\ref{tab:position} locates these contributions relative to neighboring approaches.
+
+\begin{table}[htbp]\centering\small\caption{Relation to established inverse-mechanics methods. The comparison identifies differences in unknowns, observation types and numerical formulation.}\label{tab:position}\sbox{\tablebox}{\begin{tabular}{p{.23\linewidth}p{.27\linewidth}p{.40\linewidth}}\toprule Related approach & Established capability & Present extension\\\midrule
+Inverse solid-mechanics PINNs \cite{r19} & Physics-constrained field inversion & Potential-derived Nye observations; elastic elimination\\
+Internal-defect PINNs \cite{r42} & Void/inclusion geometry and property identification & Distributed plastic source; Nye-to-stress information\\
+Variational eigenstrain inversion \cite{r41} & Stress reconstruction from incomplete mechanics & Paired incremental Nye experiment; neural completion\\
+Eigenstrain null-space analysis \cite{r37} & Non-uniqueness and unobservable source components & Finite Nye observation map; separate stress and inc targets\\
+Goal-oriented design \cite{r33,r34} & Target covariance reduction & Five-member empirical covariance tested prospectively\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+\section{Physical problem and neural representation}
+\subsection{Kinematics and the inc--Nye identity}
+The domain is $\Omega=[0,1]\times[-1/2,1/2]$. We assume small strain, homogeneous isotropic plane strain, $E=1$, $\nu=0.3$, zero body force and a fixed plastic-distortion representative. The row-wise conventional curl and engineering-shear conventions are
+\begin{equation}
+\beta^p_{i\cdot}=(\psi_{i,y},-\psi_{i,x}),\quad \alpha=-\mathrm{Curl}_{\mathrm{std}}\beta^p=\Delta\psi,\quad \psi|_{\partial\Omega}=0.\tag{1}
+\end{equation}
+\begin{equation}
+p=(\psi_{1,y},-\psi_{2,x},-\psi_{1,x}+\psi_{2,y}),\quad e(u)=(u_{x,x},u_{y,y},u_{x,y}+u_{y,x}).\tag{2}
+\end{equation}
+
+\begin{equation}
+\eta=\partial_x\alpha_{23}-\partial_y\alpha_{13},\quad \mathrm{inc}\,p=-\eta,\quad \mathrm{inc}(e(u)-p)=\eta.\tag{3}
+\end{equation}
+
+Here $\mathrm{inc}\,q=q_{xx,yy}+q_{yy,xx}-q_{\gamma,xy}$ and $\sigma=C(e(u)-p)$. Commutation of distributional derivatives extends the identity to weakly differentiable sources. For smooth neural potentials it holds pointwise up to automatic-differentiation roundoff. The identity constrains the constitutive elastic strain; a finite statically admissible stress can still have constitutive error, measured below.
+
+The left edge has $u_x=0$, zero mean vertical displacement and zero shear traction. The right edge carries $(T,0)$, $T=0.1$; top and bottom are traction free. We subtract the common homogeneous loading solution and report $\delta\sigma=\sigma-(T,0,0)$. Thus the denominator in every stress error measures the defect response rather than the applied tensile stress. All reported stress targets concern the in-plane components $(\sigma_{xx},\sigma_{yy},\sigma_{xy})$, with tensor weights $(1,1,2)$. Mechanical data are stored after subtracting the homogeneous stress and displacement solutions; the displacement subtraction is $u^L=((1-\nu^2)Tx,-\nu(1+\nu)Ty)$ for $E=1$.
+
+\subsection{Differentiable elasticity and physical loss}
+The potential is $\psi_\theta=x(1-x)(1/4-y^2)f_\theta(x,y)$, where $f_\theta$ has two hidden tanh layers of width 12 and two outputs. Each source--seed--mask setting is trained as an independent inverse solve (per-instance neural representation; not an amortized map across instances). All 218 parameters are optimized. Automatic differentiation generates $p_\theta$, $\alpha_\theta$ and $\eta_\theta$. The boundary factor fixes the potential trace; it does not impose a zero Nye trace.
+
+Two finite elastic projections are used. A polynomial displacement space satisfies the essential conditions and removes vertical translation. An Airy stress space satisfies equilibrium and homogeneous defect tractions. For plastic strain sampled at Gauss points, their coefficients solve weighted least-squares problems
+\begin{equation}
+a=\arg\min_a\|A a+C p_\theta\|_{C^{-1},W}^{2},\qquad
+d=\arg\min_d\|B d-p_\theta\|_{C,W}^{2}.\tag{4}
+\end{equation}
+The fixed linear solution maps are precomputed and differentiated through exactly. Here $A$ evaluates Airy stresses and $B$ evaluates compatible engineering strains. The sampled constitutive relation error is
+\begin{equation}
+\mathcal L_{\rm phys}=\|A a-C(Bd-p_\theta)\|_{C^{-1},W}^{2}/s_\sigma^2.\tag{5}
+\end{equation}
+It vanishes when the two finite responses coincide. It is a soft finite-resolution consistency term---not a continuum error bound---while hard equilibrium, potential boundary conditions and the kinematic identity remain separate constraints.
+
+For normalized observation operator $H$, the fitted objective is
+\begin{equation}
+\mathcal L_\theta=\frac{1}{n}\|H(\psi_\theta)-y\|_2^2
++\lambda\mathcal R_{\alpha}(\psi_\theta)+0.01\mathcal L_{\rm phys}.\tag{6}
+\end{equation}
+The source penalty is $\mathcal R_{\alpha}=\tfrac12\sum_{q=1}^{144}w_q(|\alpha_{13}(x_q)|^2+|\alpha_{23}(x_q)|^2)$, with a common $12\times12$ Gauss rule on the unit-area domain for every primary representation. A separate common $24\times24$ source-metric control is defined in Section 3.3. No true stress or true source error enters this objective or hyperparameter selection. Zero observations return the zero defect field by convention.
+
+\subsection{Strong linear alternatives}
+A boundary-bubble Legendre potential of degree seven in each coordinate gives 128 coefficients. Source orthonormalization defines their metric. Let $S$ map these coefficients to weighted defect stress and $G=S^TS/(\mathrm{tr}(S^TS)/d)$. For source dimension $d\in\{32,128\}$, the three priors are
+\begin{equation}
+R_{\rm SF}=I,\quad R_{\rm TE}=G+0.001I,\quad R_{\rm TA}=(G+0.01I)^{-1}.\tag{7}
+\end{equation}
+SF penalizes source energy, TE penalizes stress energy and TA favors stress-active source directions. They solve the same data-fit problem with $\lambda c^TRc$ and the same constitutive-gap penalty. Both degree-three (32-coordinate) and degree-seven (128-coordinate) versions are evaluated. In each space, whitening uses exactly the same $\mathcal R_\alpha$ as the neural model: $Q=\tfrac12 A_\alpha^TWA_\alpha$, $b=Q^{-1/2}c$. Thus $\mathcal R_\alpha=c^Tc$ for SF at either capacity. TE and TA deliberately change the direction-dependent penalty. Their common scalar parameter grid does not equalize implicit priors or approximation classes.
+
+\section{Experimental protocol}
+\subsection{Sources, observations and evaluation}
+Three fixed potentials multiply the same boundary bubble. With $x$ and $y$ as above, their two interior factors are
+\begin{align}
+f^{\rm smooth}&=(0.12\sin(2\pi x)\cos(\pi y),\;0.08\cos(\pi x)\sin(2\pi y)),\tag{8}\\
+f^{\rm local}&=(0.4e^{-18[(x-.72)^2+(y-.22)^2]},\;-0.3e^{-14[(x-.27)^2+(y+.18)^2]}),\tag{9}\\
+f^{\rm nonsmooth}&=(0.8|x-.43|^3-.06,\;0.6|y+.11|^3-.04).\tag{10}
+\end{align}
+The third potential is twice continuously differentiable, with jumps in third derivatives. Its Nye density has reduced smoothness; it does not represent a singular dislocation core. These are three fixed fields. Two additional reduced-smoothness fields move the cusp locations from $(0.43,-0.11)$ to $(0.31,-0.21)$ and $(0.61,0.09)$, with the same amplitudes and boundary bubble; all methods and all five seeds are retained at $m=10,45$. These locations were specified before their fits. They test local sensitivity to source placement within one functional form.
+
+Each seed selects 12 sites from a $7\times7$ interior grid, yielding 24 Nye scalars. Mechanical data comprise three stress and two displacement components at each of nine fixed sites. A seeded site permutation defines nested blocks of 0, 5, 10, 20 and 45 scalars. The two Nye branches use exactly the same mechanics and noise. Noise is independent Gaussian with standard deviation 0.01 in normalized observation units. Mechanical scales come from operator row energies, without source truth. These are prior-relative scales, not a percentage of each realized signal.
+
+Independent evaluation uses 289 offset positions. Their coordinates differ from every sensor coordinate. The primary comparison contains three deterministic fields and five realizations of sensor layout, noise and neural initialization per field. The two shifted fields form a separate sensitivity experiment. Reference observations use order 12 with $28\times28$ Gauss integration. Primary training uses order 6 with $12\times12$ integration; a paired order-10 training experiment uses $22\times22$ integration. The supplement reports further response refinement for every selected main prediction.
+
+\subsection{Selection, optimization and five-seed statistics}
+Seeds are 17, 29, 43, 59 and 71. The mechanical observations arrive in five-component site blocks. At $m=0$ or 5, both Nye branches use the fixed value $\lambda=10^{-2}$, because a single mechanical site cannot support spatial training and validation. The no-observation case returns the zero field. At $m\ge10$, the first acquired mechanical site is held out, with the remaining mechanical sites assigned to training. Four acquired Nye sites (every third site in acquisition order) are held out; a Nye site coinciding with an acquired mechanical site follows that site's fold. All components at a coordinate remain together. Both folds contain observations, and each representation uses the same assignments.
+
+The candidate grid is $\{10^{-6},10^{-4},10^{-2},1,10^2,10^4\}$. Selection minimizes the mean squared normalized held-out residual, followed by a refit to all acquired observations. The fixed-$\lambda$ cases make one fit; the holdout cases use six candidates and one refit per method. SF, TE and TA are separate reported estimators, rather than choices made using true stress. Each neural candidate uses 150 Adam steps, learning rate 0.006, and at most 25 L-BFGS iterations; the final refit uses 300 Adam steps and the same L-BFGS limit. Candidates share the initialization seed. The two hidden layers have width 12, with 218 parameters; width 24 has 722 parameters. Linear solutions minimize their quadratic objectives. Equal candidate counts establish a comparable tuning budget; CPU cost is measured separately.
+
+Stress error is the relative norm of defect stress at the 289 evaluation positions, with tensor weights $(1,1,2)$. The denominators use the independent reference defect field. Incompatibility error uses the corresponding relative scalar norm. For each setting we report the median and a nominal 95\% percentile bootstrap interval over the five seeds \cite{r26}; with $n=5$ the interval reaches the sample endpoints and is descriptive rather than an exact population guarantee. Paired comparisons resample the five within-seed differences and report how many favor each method.
+
+\subsection{Kinematic and discretization interventions}
+The soft-physics ablation removes only the constitutive-gap term. The disconnected observation ablation removes the Nye residual from the mechanical potential and coincides with the mechanics-only fit under the paired seed. Width and activation controls change the network while retaining the fitting protocol. These ablations leave the hard potential identity intact.
+
+To perturb the kinematic coupling, the observation branch retains $\alpha=\Delta\psi$ while the mechanical branch receives $p_\kappa=\kappa p(\psi)$, with $\kappa=-1,1/2,2$. It therefore has $\mathrm{inc}\,p_\kappa=-\kappa\eta$; $\kappa=1$ obeys the unchanged Eq.~(3). The relative identity mismatch is $|1-\kappa|$. The intervention changes the full source-to-mechanics relation, including plastic boundary traces and the amplitude of the constitutive-gap term. Its outcome measures sensitivity to this declared misspecification.
+
+Primary fits use training order 6. All seven estimators are retrained at order 10 for $m=10,45$ with Nye data on the three original sources; the sign/scale controls are also retrained at order 10 for $m=10$. This paired experiment changes the training operator. Separately, every saved prediction is evaluated at elastic orders 20 and 28, with additional orders 40, 56 and 64 where the change exceeds 1\% of the reference defect-stress norm. Ensemble members within a group use a common final evaluation order. The source penalty retains its common quadrature when training order changes. High-order stress residuals at acquired sensors quantify how well a selected training fit transfers to the refined response.
+
+Source-energy quadrature is checked independently at $12\times12$, $24\times24$ and $48\times48$ sites. A common $24\times24$ fitting-metric control repeats all seven estimators on all three primary sources and all five seeds at $m=10,45$ with Nye data, and repeats the three kinematic perturbations at $m=10$. Elastic training order remains 6. These 255 additional fits isolate source-penalty quadrature from the training-operator change. The original fitting metric and all its outcomes remain reported.
+
+\subsection{Ensemble intervals and prospective sensing}
+Five independently initialized members are fitted to each fixed dataset \cite{r38}. Bayesian PINNs provide a distinct posterior-inference approach to noisy inverse problems \cite{r24}. The interval $\bar\sigma_j\pm z_{(1+p)/2}s_j$ is evaluated at nominal levels $p=0.5,0.8,0.9,0.95$, using sample standard deviation $s_j$. Empirical coverage averages over stress components and positions, then summarizes the five outer datasets. These spatial values are correlated. The intervals measure initialization spread conditional on the data; noise is not resampled across members, and no calibrated posterior interpretation is imposed. Predictive calibration and error describe different properties \cite{r25,r39}.
+
+For the localized and reduced-smoothness fields, an initial set of ten mechanical and 24 Nye scalars is augmented with five individual mechanical scalars from the same remaining pool. Four rules are tested: ensemble covariance, 32-coordinate linear Gaussian covariance, 128-coordinate linear Gaussian covariance, and uniform random scalars without replacement. The linear prior covariance is the identity in common source-energy coordinates, with normalized observation-noise variance $10^{-4}$. Ensemble covariance has rank at most four. All acquisitions use only available observations and model predictions, followed by a complete refit with paired initialization seeds. A five-member PINN reconstructs all acquired datasets; the six linear estimators are also evaluated on each acquisition in the supplement.
+
+For target map $T$, covariance $C$, candidate row $h^T$ and noise variance $r$, the greedy score is
+\begin{equation}
+\Delta V=\frac{\|W_T^{1/2}TCh\|_2^2}{r+h^TCh},\qquad C_{\rm new}=C-\frac{Chh^TC}{r+h^TCh}.\tag{11}
+\end{equation}
+The ensemble substitutes empirical target--observation cross-covariance. This criterion ranks predicted variance reductions; the experiment evaluates realized stress-error changes after acquisition.
+
+The author developed the governing equations, study design, analyses and manuscript text, and verified all key numerical results. Software and language assistance used during preparation is declared in the AI statement at the end of the article; the AI system is not an author.
+@@RESULTS_AND_IDENTIFIABILITY@@
+\section{Discussion and experimental scope}
+The controlled comparisons support a conditional conclusion: sparse Nye observations can reduce defect-stress error relative to mechanics-only fits and, at high mechanical budgets, can place the neural completion ahead of the 128-coordinate source-energy prior---but the gains are source- and budget-dependent, and a reduced-smoothness source can worsen at $m=5$. Capacity rankings likewise depend on the field: SF32 can beat the PINN on the smooth source while remaining worse on the localized and reduced-smoothness sources. Ensemble coverage stays below the nominal 95\% level, and linear greedy acquisition is competitive with the five-member design rule.
+
+A mechanism for diverging stress and incompatibility targets appears in the finite null-space diagnostic: unresolved energy is larger for incompatibility than for stress once the source space is rich enough, because differentiation amplifies unobserved directions while elastic propagation attenuates many of them. The sign intervention raises stress error in the tested pairs, while coefficient scaling has source-dependent effects. These interventions probe sensitivity of the implemented coupling; Eq.~(3) follows from the declared kinematic conventions.
+
+The reconstruction diagnostics show that a small acquired-data residual can coexist with appreciable full-field error. Four control families map onto that gap. (i)~\emph{Observation constraints.} Paired budgets and the finite-space null diagnostic show how added Nye scalars and unresolved source directions change stress error; the $m=5$ reduced-smoothness worsening also reflects the fixed regularization used at that count. (ii)~\emph{Selection and regularization.} Held-out candidate scores and the SF/TE/TA priors change which completion is selected for a given observation set. (iii)~\emph{Representation.} Width, activation and polynomial-capacity controls change the available source spaces and the resulting rankings. (iv)~\emph{Numerics and optimization.} Training-order, response-refinement and source-quadrature controls quantify discretization and optimization effects on the same targets. Together these controls support the conditional recovery statements above.
+
+Limits follow directly from the protocol. Only three primary analytic sources, two same-form cusp shifts and five seeds are tested; the material model is two-dimensional isotropic plane strain with independent Gaussian noise. Equal candidate counts control selection opportunity, while the reported wall-clock gap between neural and quadratic fits remains large. Source-location and training-order sensitivities are quantified inside this synthetic setting; broader source-distribution generalization is untested.
+
+HR-EBSD can supply relative elastic-strain and rotation-gradient information for a later specimen study \cite{r9,r10,r11,r12,r13,r14,r15,r16}, but would require an anisotropic observation operator, reference-pattern and boundary nuisance parameters, and spatial noise models. Measured EBSD patterns are outside these experiments; three-dimensional and multi-physics constitutive extensions are left as outlook.
+
+\section{Conclusions}
+@@CONCLUSION@@
+\section*{Author contributions}
+Zihang Bin conceived the research problem and proposed the core inc--Nye relation; developed the mathematical derivations; designed the experiments and evaluation protocol; performed the data analysis and interpretation; and wrote and revised the manuscript. The author takes full responsibility for the content of the article. The author has verified the derivations and the final numerical results reported in this article.
+
+\section*{Acknowledgements}
+None.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Competing interests}
+The author declares that there are no competing interests.
+
+\section*{Data and code availability}
+The accompanying reproducibility package contains synthetic data generation, saved numerical outputs, all seeds, selection and fitting code, scientific figure scripts, and verification records. It includes commands for regenerating all tables and figures and rerunning the experiments. [Public repository or archival DOI to be supplied by the author.] No experimental EBSD data were used.
+
+
+\begin{thebibliography}{42}
+\input{references.tex}
+\end{thebibliography}
+\end{document}

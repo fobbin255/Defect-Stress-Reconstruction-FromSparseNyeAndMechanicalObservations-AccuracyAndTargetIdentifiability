@@ -1,0 +1,96 @@
+{
+  "seeds": [
+    17,
+    29,
+    43,
+    59,
+    71
+  ],
+  "cases": [
+    "smooth",
+    "localized",
+    "nonsmooth"
+  ],
+  "extra_sources": [
+    "nonsmooth_left",
+    "nonsmooth_right"
+  ],
+  "counts": [
+    0,
+    5,
+    10,
+    20,
+    45
+  ],
+  "training_orders": [
+    6,
+    10
+  ],
+  "quadratures": {
+    "6": 12,
+    "10": 22
+  },
+  "source_metric": "0.5 * 12x12 Gauss quadrature of squared two-component Nye norm, shared by all models",
+  "lambdas": [
+    1e-06,
+    0.0001,
+    0.01,
+    1,
+    100,
+    10000
+  ],
+  "fallback_lambda": 0.01,
+  "fallback": "mechanical counts 0 and 5: fixed lambda for both Nye branches; zero data returns zero",
+  "holdout": "for >=2 mechanical sites: first acquired mechanical site held out; every third Nye site held out, coincident sites follow mechanical assignment; all methods same split",
+  "candidate_adam_steps": 150,
+  "refit_adam_steps": 300,
+  "lbfgs_max_iter": 25,
+  "reference_order": 12,
+  "reference_q": 28,
+  "mechanical_scales": [
+    0.028858090230198065,
+    0.028858090230198065,
+    0.028858090230198065,
+    0.019721727028074405,
+    0.019721727028074405
+  ],
+  "noise": 0.01,
+  "common_scales_origin": "degree-3 prior, fixed before evaluation against the synthetic truth",
+  "order_study": "all three original sources, m=10 and45 with Nye, both capacities and all priors; m10 kinematic interventions at both orders",
+  "extra_study": "two shifted nonsmooth sources, m10 and45 with Nye, all priors and capacities",
+  "design": "localized/nonsmooth, five outer seeds and five members, initial10+24Nye; add5 scalar observations: ensemble, linear32, linear128, uniform random scalars",
+  "svd_cutoffs": [
+    0.01,
+    0.001,
+    0.0001,
+    1e-05,
+    1e-06
+  ],
+  "response_orders": [
+    20,
+    28,
+    40,
+    56,
+    64
+  ],
+  "response_threshold": 0.01,
+  "source_quadrature_control": {
+    "q": 24,
+    "cases": "all three primary sources",
+    "counts": [
+      10,
+      45
+    ],
+    "nye": true,
+    "seeds": [
+      17,
+      29,
+      43,
+      59,
+      71
+    ],
+    "methods": "all seven; plus all three kinematic perturbations at m10",
+    "fits": 255,
+    "motivation": "12-to48 quadrature audit, specified in audit/SOURCE_METRIC_ADDENDUM.md before these fits"
+  }
+}

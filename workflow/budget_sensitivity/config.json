@@ -1,0 +1,1798 @@
+{
+  "status": "candidate",
+  "seeds": [
+    17,
+    29,
+    43,
+    59,
+    71
+  ],
+  "budgets": {
+    "B1": {
+      "adam": 300,
+      "candidate_adam": 150,
+      "lbfgs": 25
+    },
+    "B2": {
+      "adam": 900,
+      "candidate_adam": 450,
+      "lbfgs": 100
+    },
+    "B3": {
+      "adam": 3000,
+      "candidate_adam": 1500,
+      "lbfgs": 500
+    }
+  },
+  "adam_lr": 0.006,
+  "tolerance_grad": 1e-07,
+  "tolerance_change": 1e-09,
+  "lbfgs_lr": 1.0,
+  "history_size": 100,
+  "line_search_fn": "strong_wolfe",
+  "max_eval": "floor(1.25 * max_iter), unchanged PyTorch default",
+  "plateau_relative_threshold": 0.01,
+  "plateau_window": 50,
+  "completion": "Each budget is a measured endpoint, not a convergence claim. B3 continuation uses the same optimizer state if capped. Optimizer stationarity requires a tolerance exit and <=1% last accepted-step change. Historical plateau separately requires <=1% change over the final 50 accepted steps (or available steps); both fields and short tails are reported. No long-window convergence claim is made when this criterion fails.",
+  "continuation_round_limit": 20,
+  "continuation_note": "Per-fit limit is a safety cap; exhausting it remains unresolved, never converged.",
+  "response_orders": [
+    20,
+    28,
+    40,
+    56,
+    64
+  ],
+  "response_threshold": 0.01,
+  "input_contract": "baseline core, benchmark data/splits/loss/metrics are read-only. Only budgets, logging, and explicitly labelled initialization controls vary.",
+  "focus_keys": [
+    "localized_71_10_True_6_PINN_full",
+    "localized_71_10_True_10_PINN_full",
+    "localized_59_10_True_6_PINN_full",
+    "localized_71_45_True_10_PINN_full",
+    "localized_59_10_False_6_PINN_full"
+  ],
+  "poor_keys": [
+    "localized_17_10_True_10_PINN_sign_flip",
+    "localized_17_10_True_6_PINN_sign_flip",
+    "localized_43_10_False_6_PINN_full",
+    "localized_43_10_True_6_PINN_no_coupling",
+    "localized_59_10_True_10_PINN_sign_flip",
+    "localized_59_10_True_6_PINN_sign_flip",
+    "localized_71_10_False_6_PINN_full",
+    "localized_71_10_True_10_PINN_scale_double",
+    "localized_71_10_True_10_PINN_sign_flip",
+    "localized_71_10_True_6_PINN_no_coupling",
+    "localized_71_10_True_6_PINN_scale_double",
+    "localized_71_10_True_6_PINN_scale_half",
+    "localized_71_10_True_6_PINN_sign_flip",
+    "localized_71_10_True_6_PINN_wide"
+  ],
+  "jobs": [
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_59_10_False_6_PINN_full",
+      "scope_reasons": [
+        "focus",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_59_10_True_6_PINN_full",
+      "scope_reasons": [
+        "focus",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_71_10_True_10_PINN_full",
+      "scope_reasons": [
+        "focus",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_71_10_True_6_PINN_full",
+      "scope_reasons": [
+        "focus",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_71_45_True_10_PINN_full",
+      "scope_reasons": [
+        "focus",
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "sign_flip",
+      "kind": "kinematic",
+      "coupling": -1.0,
+      "key": "localized_17_10_True_10_PINN_sign_flip",
+      "scope_reasons": [
+        "poor_data_fit"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sign_flip",
+      "kind": "kinematic",
+      "coupling": -1.0,
+      "key": "localized_17_10_True_6_PINN_sign_flip",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_43_10_False_6_PINN_full",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_coupling",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_43_10_True_6_PINN_no_coupling",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "sign_flip",
+      "kind": "kinematic",
+      "coupling": -1.0,
+      "key": "localized_59_10_True_10_PINN_sign_flip",
+      "scope_reasons": [
+        "poor_data_fit"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sign_flip",
+      "kind": "kinematic",
+      "coupling": -1.0,
+      "key": "localized_59_10_True_6_PINN_sign_flip",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_71_10_False_6_PINN_full",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "scale_double",
+      "kind": "kinematic",
+      "coupling": 2.0,
+      "key": "localized_71_10_True_10_PINN_scale_double",
+      "scope_reasons": [
+        "poor_data_fit"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "sign_flip",
+      "kind": "kinematic",
+      "coupling": -1.0,
+      "key": "localized_71_10_True_10_PINN_sign_flip",
+      "scope_reasons": [
+        "poor_data_fit"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_coupling",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_71_10_True_6_PINN_no_coupling",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_double",
+      "kind": "kinematic",
+      "coupling": 2.0,
+      "key": "localized_71_10_True_6_PINN_scale_double",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_half",
+      "kind": "kinematic",
+      "coupling": 0.5,
+      "key": "localized_71_10_True_6_PINN_scale_half",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sign_flip",
+      "kind": "kinematic",
+      "coupling": -1.0,
+      "key": "localized_71_10_True_6_PINN_sign_flip",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "wide",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_71_10_True_6_PINN_wide",
+      "scope_reasons": [
+        "poor_data_fit",
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_17_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_17_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_29_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_29_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_43_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_43_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_59_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_59_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_71_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 17,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "nonsmooth_17_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 17,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_17_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 29,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "nonsmooth_29_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 29,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_29_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 43,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "nonsmooth_43_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 43,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_43_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 59,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "nonsmooth_59_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 59,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_59_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 71,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "nonsmooth_71_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 71,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_71_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 17,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "smooth_17_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 17,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_17_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 29,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "smooth_29_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 29,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_29_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 43,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "smooth_43_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 43,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_43_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 59,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "smooth_59_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 59,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_59_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 71,
+      "count": 45,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "smooth_71_45_True_10_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 71,
+      "count": 45,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_71_45_True_6_PINN_full",
+      "scope_reasons": [
+        "main45"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_17_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_17_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_29_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_29_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_43_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_43_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_59_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_59_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_71_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_71_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 17,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_17_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 17,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_17_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 29,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_29_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 29,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_29_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 43,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_43_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 43,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_43_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 59,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_59_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 59,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_59_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 71,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_71_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "nonsmooth",
+      "seed": 71,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "nonsmooth_71_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 17,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_17_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 17,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_17_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 29,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_29_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 29,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_29_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 43,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_43_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 43,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_43_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 59,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_59_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 59,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_59_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 71,
+      "count": 5,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_71_5_False_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "smooth",
+      "seed": 71,
+      "count": 5,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "smooth_71_5_True_6_PINN_full",
+      "scope_reasons": [
+        "m5"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_17_10_False_6_PINN_full",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_17_10_True_10_PINN_full",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_17_10_True_6_PINN_full",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_CRE",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_17_10_True_6_PINN_no_CRE",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_coupling",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_17_10_True_6_PINN_no_coupling",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_double",
+      "kind": "kinematic",
+      "coupling": 2.0,
+      "key": "localized_17_10_True_6_PINN_scale_double",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_half",
+      "kind": "kinematic",
+      "coupling": 0.5,
+      "key": "localized_17_10_True_6_PINN_scale_half",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sine",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_17_10_True_6_PINN_sine",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 17,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "wide",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_17_10_True_6_PINN_wide",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": false,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_29_10_False_6_PINN_full",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_29_10_True_10_PINN_full",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_29_10_True_6_PINN_full",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_CRE",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_29_10_True_6_PINN_no_CRE",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_coupling",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_29_10_True_6_PINN_no_coupling",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_double",
+      "kind": "kinematic",
+      "coupling": 2.0,
+      "key": "localized_29_10_True_6_PINN_scale_double",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_half",
+      "kind": "kinematic",
+      "coupling": 0.5,
+      "key": "localized_29_10_True_6_PINN_scale_half",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sign_flip",
+      "kind": "kinematic",
+      "coupling": -1.0,
+      "key": "localized_29_10_True_6_PINN_sign_flip",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sine",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_29_10_True_6_PINN_sine",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 29,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "wide",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_29_10_True_6_PINN_wide",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_43_10_True_10_PINN_full",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "main",
+      "coupling": 1.0,
+      "key": "localized_43_10_True_6_PINN_full",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_CRE",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_43_10_True_6_PINN_no_CRE",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_double",
+      "kind": "kinematic",
+      "coupling": 2.0,
+      "key": "localized_43_10_True_6_PINN_scale_double",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_half",
+      "kind": "kinematic",
+      "coupling": 0.5,
+      "key": "localized_43_10_True_6_PINN_scale_half",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sign_flip",
+      "kind": "kinematic",
+      "coupling": -1.0,
+      "key": "localized_43_10_True_6_PINN_sign_flip",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sine",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_43_10_True_6_PINN_sine",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 43,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "wide",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_43_10_True_6_PINN_wide",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 10,
+      "method": "PINN",
+      "variant": "full",
+      "kind": "order",
+      "coupling": 1.0,
+      "key": "localized_59_10_True_10_PINN_full",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_CRE",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_59_10_True_6_PINN_no_CRE",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_coupling",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_59_10_True_6_PINN_no_coupling",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_double",
+      "kind": "kinematic",
+      "coupling": 2.0,
+      "key": "localized_59_10_True_6_PINN_scale_double",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "scale_half",
+      "kind": "kinematic",
+      "coupling": 0.5,
+      "key": "localized_59_10_True_6_PINN_scale_half",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sine",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_59_10_True_6_PINN_sine",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 59,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "wide",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_59_10_True_6_PINN_wide",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "no_CRE",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_71_10_True_6_PINN_no_CRE",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    },
+    {
+      "case": "localized",
+      "seed": 71,
+      "count": 10,
+      "nye": true,
+      "order": 6,
+      "method": "PINN",
+      "variant": "sine",
+      "kind": "ablation",
+      "coupling": 1.0,
+      "key": "localized_71_10_True_6_PINN_sine",
+      "scope_reasons": [
+        "diagnostic_control"
+      ]
+    }
+  ]
+}

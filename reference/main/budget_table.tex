@@ -1,0 +1,12 @@
+\begin{table}[htbp]\centering\small
+\caption{Training-budget sensitivity of relative defect-stress error at $m=45$ with Nye observations. Entries are medians [nominal 95\% bootstrap intervals] across five paired seeds (with $n=5$, the nominal 95\% percentile interval spans the sample extrema). The three budget columns use the PINN. SF128 is the linear fit at the indicated elastic training order. A dagger marks groups containing endpoints that failed response refinement.}
+\label{tab:budget}\setlength{\tabcolsep}{3.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llcccc}\toprule
+Source & Order & B1 & B2 & B3 & SF128\\\midrule
+Smooth & 6 & 0.140 [0.126, 0.151] & 0.090 [0.084, 0.125] & 0.107 [0.082, 0.176] & 0.169 [0.132, 0.210]\\
+Smooth & 10 & 0.137 [0.132, 0.171] & 0.096 [0.080, 0.162] & 0.109 [0.074, 0.236] & 0.211 [0.136, 0.310]\\
+Localized & 6 & 0.141 [0.111, 0.283] & 0.141 [0.122, 0.150] & 0.221 [0.137, 1.141]$^{\dagger}$ & 0.181 [0.135, 0.470]\\
+Localized & 10 & 0.157 [0.116, 0.474] & 0.090 [0.077, 0.114] & 0.088 [0.072, 0.094] & 0.150 [0.089, 0.194]\\
+Reduced smoothness & 6 & 0.177 [0.149, 0.327] & 0.190 [0.144, 0.365] & 0.381 [0.250, 4.680]$^{\dagger}$ & 0.385 [0.272, 0.475]\\
+Reduced smoothness & 10 & 0.176 [0.140, 0.318] & 0.268 [0.191, 0.324] & 0.341 [0.239, 0.396] & 0.323 [0.274, 0.436]\\
+\bottomrule\end{tabular}}\end{table}

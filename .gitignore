@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+/rebuilt/
+/retrained/
+.plot-venv/
+/reference/main/manuscript.pdf
+/reference/supplement/supplement.pdf

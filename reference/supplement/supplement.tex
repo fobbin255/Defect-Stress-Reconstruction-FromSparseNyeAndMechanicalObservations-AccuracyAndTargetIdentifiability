@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,graphicx,hyperref,placeins,float,needspace}
+\usepackage{xurl}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,hypertexnames=false}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{8pt plus 2pt minus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-1.2ex \@plus -0.3ex \@minus -0.1ex}%
+  {0.55ex \@plus 0.1ex}%
+  {\normalfont\large\bfseries}}
+\makeatother
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 3pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 3pt}
+\setlength{\LTpre}{5pt plus 1pt minus 2pt}
+\setlength{\LTpost}{5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 3pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\newsavebox{\tablebox}
+\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{secnumdepth}{2}\renewcommand{\thesection}{S\arabic{section}}
+\title{Supplementary material: Defect-Stress Reconstruction from Sparse Nye and Mechanical Observations: Accuracy and Target Identifiability}
+\author{Zihang Bin}\date{}\begin{document}\raggedbottom\maketitle\vspace{-1.1em}
+\Needspace{7\baselineskip}\section{Fixed sources and numerical protocol}
+The primary fields are the three potentials in main Eqs. (8)--(10). Two same-form reduced-smoothness fields replace the cusp coordinates by $(0.31,-0.21)$ and $(0.61,0.09)$. Amplitudes, boundary bubble, sensors, noise generation and five seeds remain unchanged. The main evaluation grid contains 289 offset points; the Nye candidate grid has 49 sites and the mechanical grid has nine sites. Every observation design adds five scalar components from the same remaining pool. Measurements are synthetic; no EBSD patterns are used.
+\Needspace{7\baselineskip}\section{Common metric and observation-only selection}
+For every source representation, $Q=\tfrac12\sum_q w_q A_\alpha(x_q)^TA_\alpha(x_q)$ uses the same 144 Gauss sites. The linear coefficient transform is $Q^{-1/2}$, with no eigenvalue clipping; positive eigenvalues are checked. Neural regularization integrates the same two-component source energy. The maximum whitening residual is 6.883e-15. TE/TA alter stress directions after this common whitening.
+
+At $m<10$, both Nye branches use fixed $\lambda=10^{-2}$; the no-data solution is zero. At larger counts, a mechanical site is held out and collocated Nye values follow the same fold. The following counts include all components; they are identical across the seven primary estimators.
+
+{\small
+\begin{longtable}{llllll}
+\caption{Nonempty spatial folds for all five seeds.}\\
+\toprule Seed & $m$ & Nye & Training & Validation & Rule\\\midrule\endfirsthead
+\toprule Seed & $m$ & Nye & Training & Validation & Rule\\\midrule\endhead
+17 & 10 & no & 5 & 5 & spatial\_holdout\\
+17 & 10 & yes & 21 & 13 & spatial\_holdout\\
+17 & 20 & no & 15 & 5 & spatial\_holdout\\
+17 & 20 & yes & 31 & 13 & spatial\_holdout\\
+17 & 45 & no & 40 & 5 & spatial\_holdout\\
+17 & 45 & yes & 56 & 13 & spatial\_holdout\\
+29 & 10 & no & 5 & 5 & spatial\_holdout\\
+29 & 10 & yes & 21 & 13 & spatial\_holdout\\
+29 & 20 & no & 15 & 5 & spatial\_holdout\\
+29 & 20 & yes & 31 & 13 & spatial\_holdout\\
+29 & 45 & no & 40 & 5 & spatial\_holdout\\
+29 & 45 & yes & 56 & 13 & spatial\_holdout\\
+43 & 10 & no & 5 & 5 & spatial\_holdout\\
+43 & 10 & yes & 21 & 13 & spatial\_holdout\\
+43 & 20 & no & 15 & 5 & spatial\_holdout\\
+43 & 20 & yes & 31 & 13 & spatial\_holdout\\
+43 & 45 & no & 40 & 5 & spatial\_holdout\\
+43 & 45 & yes & 56 & 13 & spatial\_holdout\\
+59 & 10 & no & 5 & 5 & spatial\_holdout\\
+59 & 10 & yes & 21 & 13 & spatial\_holdout\\
+59 & 20 & no & 15 & 5 & spatial\_holdout\\
+59 & 20 & yes & 31 & 13 & spatial\_holdout\\
+59 & 45 & no & 40 & 5 & spatial\_holdout\\
+59 & 45 & yes & 56 & 13 & spatial\_holdout\\
+71 & 10 & no & 5 & 5 & spatial\_holdout\\
+71 & 10 & yes & 21 & 13 & spatial\_holdout\\
+71 & 20 & no & 15 & 5 & spatial\_holdout\\
+71 & 20 & yes & 31 & 13 & spatial\_holdout\\
+71 & 45 & no & 40 & 5 & spatial\_holdout\\
+71 & 45 & yes & 56 & 13 & spatial\_holdout\\
+\bottomrule
+\end{longtable}
+}
+
+\FloatBarrier
+\Needspace{7\baselineskip}\section{Complete estimator and capacity comparison}
+Every cell contains five paired seeds. Throughout this supplement, unless otherwise noted, interval entries are medians [nominal 95\% bootstrap interval] over five seeds, using the descriptive intervals defined in main Section 3.2 (with $n=5$, the nominal 95\% percentile interval spans the sample extrema). Complete individual errors, selected parameters, scores and timings accompany the source package. The main figure uses the fixed SF128 prior; none of the reported comparisons selects a prior using evaluation truth. For the shifted cusp at $x=0.61$, 17 evaluation positions lie on the third-derivative jump. Saved pointwise incompatibility diagnostics there use the automatic-differentiation convention $\partial |z|/\partial z=0$ at $z=0$. The stress comparison uses the continuous plastic-strain response.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.78\linewidth]{figures/capacity.pdf}\caption{Both source-space capacities and all three prior geometries, with the neural estimator.}\label{fig:capacity}\end{figure}
+
+\begin{table}[htbp]\centering\small\caption{Smooth mechanics only.}\sbox{\tablebox}{\begin{tabular}{llllll}\toprule Estimator & $m=0$ & $m=5$ & $m=10$ & $m=20$ & $m=45$\\\midrule
+PINN & 1.000 [1.000, 1.000] & 0.640 [0.542, 1.028] & 0.664 [0.550, 0.980] & 0.329 [0.253, 0.981] & 0.203 [0.159, 0.242]\\
+SF32 & 1.000 [1.000, 1.000] & 0.573 [0.449, 1.031] & 0.611 [0.360, 1.459] & 0.327 [0.247, 0.373] & 0.107 [0.075, 0.126]\\
+TE32 & 1.000 [1.000, 1.000] & 0.670 [0.656, 0.988] & 0.993 [0.375, 1.060] & 0.697 [0.389, 1.000] & 0.093 [0.076, 0.121]\\
+TA32 & 1.000 [1.000, 1.000] & 1.396 [0.467, 2.574] & 0.999 [0.941, 1.894] & 0.399 [0.309, 1.000] & 0.097 [0.077, 0.107]\\
+SF128 & 1.000 [1.000, 1.000] & 0.670 [0.635, 1.040] & 0.632 [0.457, 0.746] & 0.389 [0.326, 0.977] & 0.219 [0.132, 0.270]\\
+TE128 & 1.000 [1.000, 1.000] & 0.862 [0.820, 0.992] & 0.920 [0.808, 1.000] & 0.653 [0.387, 0.859] & 0.398 [0.271, 0.633]\\
+TA128 & 1.000 [1.000, 1.000] & 1.389 [0.864, 3.930] & 1.498 [0.998, 3.439] & 0.623 [0.385, 0.998] & 0.432 [0.195, 0.675]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Smooth with Nye.}\sbox{\tablebox}{\begin{tabular}{llllll}\toprule Estimator & $m=0$ & $m=5$ & $m=10$ & $m=20$ & $m=45$\\\midrule
+PINN & 0.636 [0.294, 1.070] & 0.279 [0.245, 0.744] & 0.338 [0.215, 0.815] & 0.244 [0.183, 0.643] & 0.140 [0.126, 0.151]\\
+SF32 & 0.551 [0.308, 0.709] & 0.411 [0.355, 0.816] & 0.515 [0.355, 0.694] & 0.253 [0.178, 0.587] & 0.097 [0.078, 0.460]\\
+TE32 & 0.756 [0.694, 0.811] & 0.615 [0.374, 0.748] & 0.832 [0.428, 1.000] & 0.328 [0.210, 1.000] & 0.096 [0.075, 0.994]\\
+TA32 & 1.748 [1.097, 2.178] & 0.909 [0.733, 1.572] & 0.966 [0.559, 0.977] & 0.332 [0.180, 0.589] & 0.096 [0.078, 0.512]\\
+SF128 & 0.577 [0.545, 1.058] & 0.514 [0.432, 0.995] & 0.434 [0.374, 0.842] & 0.393 [0.302, 0.498] & 0.169 [0.132, 0.210]\\
+TE128 & 0.982 [0.939, 0.988] & 0.813 [0.774, 0.921] & 1.000 [0.924, 1.006] & 1.000 [0.518, 1.175] & 0.213 [0.142, 1.000]\\
+TA128 & 2.821 [2.345, 3.306] & 2.625 [1.913, 2.838] & 0.899 [0.358, 0.999] & 0.532 [0.412, 0.931] & 0.197 [0.140, 0.271]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Localized mechanics only.}\sbox{\tablebox}{\begin{tabular}{llllll}\toprule Estimator & $m=0$ & $m=5$ & $m=10$ & $m=20$ & $m=45$\\\midrule
+PINN & 1.000 [1.000, 1.000] & 1.251 [0.951, 1.432] & 0.849 [0.690, 1.000] & 0.558 [0.455, 0.579] & 0.381 [0.201, 0.391]\\
+SF32 & 1.000 [1.000, 1.000] & 1.066 [0.969, 1.149] & 0.882 [0.818, 1.000] & 0.667 [0.622, 2.482] & 0.410 [0.396, 0.631]\\
+TE32 & 1.000 [1.000, 1.000] & 0.869 [0.711, 0.928] & 0.834 [0.670, 1.000] & 1.000 [0.782, 1.162] & 0.643 [0.558, 0.644]\\
+TA32 & 1.000 [1.000, 1.000] & 1.284 [1.036, 1.740] & 0.933 [0.909, 0.998] & 0.824 [0.616, 1.772] & 0.506 [0.499, 0.664]\\
+SF128 & 1.000 [1.000, 1.000] & 0.885 [0.720, 0.957] & 0.889 [0.684, 0.999] & 0.562 [0.262, 0.572] & 0.166 [0.162, 0.174]\\
+TE128 & 1.000 [1.000, 1.000] & 0.935 [0.785, 0.965] & 0.911 [0.823, 1.000] & 0.695 [0.510, 1.000] & 0.387 [0.334, 0.395]\\
+TA128 & 1.000 [1.000, 1.000] & 1.430 [1.164, 1.509] & 0.950 [0.742, 1.358] & 0.649 [0.390, 0.741] & 0.296 [0.225, 0.300]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Localized with Nye.}\sbox{\tablebox}{\begin{tabular}{llllll}\toprule Estimator & $m=0$ & $m=5$ & $m=10$ & $m=20$ & $m=45$\\\midrule
+PINN & 0.987 [0.615, 1.052] & 0.626 [0.555, 0.918] & 0.593 [0.458, 0.762] & 0.358 [0.255, 0.540] & 0.141 [0.111, 0.283]\\
+SF32 & 1.136 [0.983, 1.339] & 1.037 [0.906, 1.298] & 0.713 [0.631, 0.984] & 0.656 [0.588, 0.826] & 0.609 [0.439, 0.664]\\
+TE32 & 0.924 [0.821, 1.227] & 0.993 [0.965, 1.287] & 1.000 [0.994, 1.000] & 1.000 [0.669, 1.000] & 0.678 [0.453, 1.000]\\
+TA32 & 1.402 [1.010, 1.637] & 1.005 [0.697, 1.057] & 0.951 [0.726, 1.843] & 0.652 [0.609, 0.765] & 0.480 [0.474, 0.686]\\
+SF128 & 0.650 [0.451, 0.887] & 0.501 [0.396, 0.756] & 0.668 [0.435, 0.763] & 0.657 [0.253, 0.802] & 0.181 [0.135, 0.470]\\
+TE128 & 0.957 [0.929, 0.985] & 0.858 [0.758, 0.892] & 1.000 [1.000, 1.000] & 0.566 [0.539, 1.000] & 0.299 [0.265, 1.000]\\
+TA128 & 1.962 [0.903, 2.464] & 1.427 [1.241, 2.056] & 0.873 [0.842, 0.998] & 0.540 [0.387, 0.947] & 0.266 [0.230, 0.351]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Reduced smoothness mechanics only.}\sbox{\tablebox}{\begin{tabular}{llllll}\toprule Estimator & $m=0$ & $m=5$ & $m=10$ & $m=20$ & $m=45$\\\midrule
+PINN & 1.000 [1.000, 1.000] & 0.478 [0.292, 0.571] & 0.512 [0.323, 0.960] & 0.331 [0.249, 0.518] & 0.272 [0.161, 0.367]\\
+SF32 & 1.000 [1.000, 1.000] & 0.577 [0.457, 0.794] & 0.456 [0.316, 3.580] & 0.419 [0.322, 0.571] & 0.242 [0.203, 0.635]\\
+TE32 & 1.000 [1.000, 1.000] & 0.930 [0.702, 0.985] & 0.685 [0.463, 0.997] & 0.668 [0.595, 0.995] & 0.372 [0.350, 0.691]\\
+TA32 & 1.000 [1.000, 1.000] & 2.795 [2.179, 3.882] & 0.827 [0.647, 2.931] & 0.666 [0.642, 0.794] & 0.366 [0.289, 0.634]\\
+SF128 & 1.000 [1.000, 1.000] & 0.631 [0.570, 0.811] & 0.512 [0.437, 0.740] & 0.467 [0.390, 0.541] & 0.352 [0.260, 0.645]\\
+TE128 & 1.000 [1.000, 1.000] & 0.969 [0.864, 0.990] & 0.829 [0.708, 0.985] & 0.795 [0.603, 0.999] & 0.816 [0.496, 1.263]\\
+TA128 & 1.000 [1.000, 1.000] & 3.839 [1.962, 5.199] & 0.754 [0.593, 1.940] & 0.846 [0.517, 2.353] & 0.918 [0.653, 1.956]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Reduced smoothness with Nye.}\sbox{\tablebox}{\begin{tabular}{llllll}\toprule Estimator & $m=0$ & $m=5$ & $m=10$ & $m=20$ & $m=45$\\\midrule
+PINN & 0.929 [0.513, 1.007] & 0.511 [0.332, 0.734] & 0.515 [0.436, 0.602] & 0.344 [0.295, 0.576] & 0.177 [0.149, 0.327]\\
+SF32 & 0.736 [0.546, 1.352] & 0.856 [0.657, 0.999] & 0.469 [0.385, 0.818] & 0.380 [0.324, 0.490] & 0.236 [0.224, 0.344]\\
+TE32 & 0.901 [0.758, 1.056] & 0.917 [0.851, 1.284] & 0.995 [0.993, 0.998] & 0.995 [0.991, 0.997] & 0.344 [0.223, 0.993]\\
+TA32 & 2.156 [1.708, 2.351] & 1.668 [1.200, 2.039] & 0.884 [0.675, 1.343] & 0.520 [0.410, 1.000] & 0.244 [0.191, 0.345]\\
+SF128 & 0.780 [0.575, 0.876] & 0.512 [0.401, 0.596] & 0.544 [0.375, 1.967] & 0.545 [0.436, 1.716] & 0.385 [0.272, 0.475]\\
+TE128 & 0.979 [0.943, 0.984] & 0.917 [0.830, 0.965] & 1.004 [0.958, 1.006] & 1.001 [0.966, 1.237] & 0.870 [0.381, 1.000]\\
+TA128 & 3.161 [1.804, 7.054] & 3.525 [2.686, 4.785] & 0.932 [0.707, 0.940] & 0.900 [0.600, 1.453] & 0.620 [0.479, 0.779]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+\FloatBarrier
+\Needspace{7\baselineskip}\section{Ablations and paired kinematic effects}
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.90\linewidth]{figures/ablations.pdf}\caption{All network and soft-physics ablations at order 6 and ten mechanical scalars.}\label{fig:ablations}\end{figure}
+
+\begin{table}[H]\centering\small\caption{Perturbed-minus-correct stress error. Each contrast uses the same source, seed, acquired observations and selection protocol.}\sbox{\tablebox}{\begin{tabular}{lllll}\toprule Source & Order & Perturbation & Paired difference & Perturbed lower\\\midrule
+Smooth & 6 & $\kappa=-1$ & 0.664 [0.185, 0.785] & 0/5\\
+Smooth & 6 & $\kappa=0.5$ & 0.113 [0.090, 0.339] & 0/5\\
+Smooth & 6 & $\kappa=2$ & 0.538 [0.158, 0.680] & 0/5\\
+Smooth & 10 & $\kappa=-1$ & 0.685 [0.137, 1.268] & 0/5\\
+Smooth & 10 & $\kappa=0.5$ & 0.212 [0.030, 0.313] & 0/5\\
+Smooth & 10 & $\kappa=2$ & 0.263 [0.147, 0.682] & 0/5\\
+Localized & 6 & $\kappa=-1$ & 0.398 [0.104, 0.541] & 0/5\\
+Localized & 6 & $\kappa=0.5$ & 0.078 [-0.058, 0.399] & 1/5\\
+Localized & 6 & $\kappa=2$ & 0.118 [-0.051, 0.807] & 1/5\\
+Localized & 10 & $\kappa=-1$ & 0.375 [0.157, 0.969] & 0/5\\
+Localized & 10 & $\kappa=0.5$ & 0.087 [-0.144, 0.314] & 1/5\\
+Localized & 10 & $\kappa=2$ & 0.161 [-0.024, 1.130] & 1/5\\
+Reduced smoothness & 6 & $\kappa=-1$ & 0.485 [0.398, 0.551] & 0/5\\
+Reduced smoothness & 6 & $\kappa=0.5$ & 0.209 [0.021, 0.272] & 0/5\\
+Reduced smoothness & 6 & $\kappa=2$ & -0.053 [-0.198, 0.352] & 3/5\\
+Reduced smoothness & 10 & $\kappa=-1$ & 0.505 [0.414, 0.564] & 0/5\\
+Reduced smoothness & 10 & $\kappa=0.5$ & 0.131 [0.048, 0.262] & 0/5\\
+Reduced smoothness & 10 & $\kappa=2$ & -0.053 [-0.152, 0.316] & 3/5\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+\FloatBarrier
+The automatic-differentiation checks of $\|\mathrm{inc}\,p_\kappa+\eta\|/\|\eta\|=|1-\kappa|$ give $\kappa=-1$: 2.000000, $\kappa=0.5$: 0.500000, $\kappa=1$: 0.000000, $\kappa=2$: 1.000000.
+\FloatBarrier
+\Needspace{16\baselineskip}\section{Paired training-order experiment}
+
+\begin{table}[H]\centering\small\caption{Effect of retraining at order 10. Final response refinement is independent of training order.}\sbox{\tablebox}{\begin{tabular}{lllll}\toprule Source & $m$ & Estimator & Order 10 minus 6 & Order 10 lower\\\midrule
+Smooth & 10 & PINN & 0.011 [-0.032, 0.048] & 1/5\\
+Smooth & 10 & SF32 & 0.005 [-0.001, 1.263] & 2/5\\
+Smooth & 10 & TE32 & 0.000 [-0.000, 0.224] & 1/5\\
+Smooth & 10 & TA32 & -0.000 [-0.000, 0.462] & 3/5\\
+Smooth & 10 & SF128 & 0.042 [-0.124, 0.222] & 1/5\\
+Smooth & 10 & TE128 & -0.012 [-0.093, 0.074] & 4/5\\
+Smooth & 10 & TA128 & 0.007 [-0.103, 0.552] & 1/5\\
+Smooth & 45 & PINN & 0.007 [-0.016, 0.031] & 2/5\\
+Smooth & 45 & SF32 & 0.000 [-0.001, 0.008] & 2/5\\
+Smooth & 45 & TE32 & 0.000 [-0.001, 0.009] & 1/5\\
+Smooth & 45 & TA32 & -0.000 [-0.001, 0.008] & 3/5\\
+Smooth & 45 & SF128 & 0.001 [-0.000, 0.178] & 1/5\\
+Smooth & 45 & TE128 & 0.784 [-0.000, 0.856] & 1/5\\
+Smooth & 45 & TA128 & 0.295 [0.187, 0.485] & 0/5\\
+Localized & 10 & PINN & 0.022 [-0.179, 0.101] & 1/5\\
+Localized & 10 & SF32 & 0.000 [-0.000, 0.004] & 2/5\\
+Localized & 10 & TE32 & -0.000 [-0.000, -0.000] & 5/5\\
+Localized & 10 & TA32 & 0.000 [-0.000, 0.575] & 2/5\\
+Localized & 10 & SF128 & -0.042 [-0.290, 0.287] & 4/5\\
+Localized & 10 & TE128 & 0.000 [-0.150, 0.000] & 1/5\\
+Localized & 10 & TA128 & -0.094 [-0.222, 0.008] & 4/5\\
+Localized & 45 & PINN & 0.015 [-0.012, 0.301] & 1/5\\
+Localized & 45 & SF32 & -0.000 [-0.001, 0.001] & 4/5\\
+Localized & 45 & TE32 & -0.000 [-0.000, 0.001] & 3/5\\
+Localized & 45 & TA32 & -0.000 [-0.000, 0.001] & 3/5\\
+Localized & 45 & SF128 & -0.031 [-0.341, 0.005] & 4/5\\
+Localized & 45 & TE128 & 0.701 [0.000, 0.731] & 0/5\\
+Localized & 45 & TA128 & 0.039 [-0.013, 0.414] & 1/5\\
+Reduced smoothness & 10 & PINN & -0.001 [-0.108, 0.036] & 3/5\\
+Reduced smoothness & 10 & SF32 & 0.000 [-0.001, 0.018] & 2/5\\
+Reduced smoothness & 10 & TE32 & -0.000 [-0.000, -0.000] & 5/5\\
+Reduced smoothness & 10 & TA32 & 0.000 [-0.000, 0.365] & 2/5\\
+Reduced smoothness & 10 & SF128 & -0.005 [-1.334, 0.509] & 3/5\\
+Reduced smoothness & 10 & TE128 & -0.004 [-0.009, 0.039] & 4/5\\
+Reduced smoothness & 10 & TA128 & -0.137 [-0.241, 0.011] & 3/5\\
+Reduced smoothness & 45 & PINN & -0.009 [-0.010, -0.000] & 5/5\\
+Reduced smoothness & 45 & SF32 & 0.001 [-0.006, 0.005] & 1/5\\
+Reduced smoothness & 45 & TE32 & 0.000 [-0.006, 0.003] & 2/5\\
+Reduced smoothness & 45 & TA32 & 0.002 [-0.006, 0.015] & 2/5\\
+Reduced smoothness & 45 & SF128 & -0.003 [-0.149, 0.050] & 3/5\\
+Reduced smoothness & 45 & TE128 & 0.126 [-0.004, 0.615] & 2/5\\
+Reduced smoothness & 45 & TA128 & 0.434 [-0.111, 0.926] & 1/5\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+\FloatBarrier
+\Needspace{16\baselineskip}\section{Same-form source shifts}
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.88\linewidth]{figures/shifted_sources.pdf}\caption{Complete comparison at the original cusp location and two prescribed shifted locations.}\label{fig:shifted_sources}\end{figure}
+
+\begin{table}[htbp]\centering\small\caption{Shift A: every fixed prior and capacity.}\sbox{\tablebox}{\begin{tabular}{lll}\toprule Estimator & $m=10$ & $m=45$\\\midrule
+PINN & 0.472 [0.422, 0.534] & 0.204 [0.135, 0.215]\\
+SF32 & 0.585 [0.440, 0.880] & 0.204 [0.189, 0.253]\\
+TE32 & 0.991 [0.590, 0.998] & 0.208 [0.173, 0.627]\\
+TA32 & 0.924 [0.675, 1.646] & 0.208 [0.181, 0.253]\\
+SF128 & 0.775 [0.643, 1.789] & 0.439 [0.348, 0.950]\\
+TE128 & 0.962 [0.874, 0.995] & 0.841 [0.384, 1.001]\\
+TA128 & 0.868 [0.733, 1.250] & 0.692 [0.424, 0.694]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Shift B: every fixed prior and capacity.}\sbox{\tablebox}{\begin{tabular}{lll}\toprule Estimator & $m=10$ & $m=45$\\\midrule
+PINN & 0.439 [0.264, 0.666] & 0.189 [0.153, 0.202]\\
+SF32 & 0.552 [0.371, 0.693] & 0.233 [0.175, 0.304]\\
+TE32 & 0.992 [0.943, 0.994] & 0.238 [0.178, 0.295]\\
+TA32 & 0.648 [0.555, 0.829] & 0.240 [0.194, 0.304]\\
+SF128 & 0.788 [0.595, 1.300] & 0.533 [0.372, 0.742]\\
+TE128 & 0.944 [0.925, 0.996] & 0.853 [0.381, 1.009]\\
+TA128 & 0.702 [0.668, 1.719] & 0.584 [0.562, 0.755]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+\FloatBarrier
+\Needspace{16\baselineskip}\section{Null-space threshold sensitivity}
+
+\begin{table}[htbp]\centering\small\caption{Threshold sweep at 45 mechanical scalars. Raw singular values and all observation counts are saved in the numerical record.}\sbox{\tablebox}{\begin{tabular}{llllll}\toprule Dimension & Nye & Cutoff & Median rank & inc energy & Stress energy\\\midrule
+32 & no & 1e-02 & 31.000 & 0.002 [0.002, 0.002] & 0.000 [0.000, 0.000]\\
+32 & no & 1e-03 & 32.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000]\\
+32 & no & 1e-04 & 32.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000]\\
+32 & no & 1e-05 & 32.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000]\\
+32 & no & 1e-06 & 32.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000]\\
+32 & yes & 1e-02 & 32.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000]\\
+32 & yes & 1e-03 & 32.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000]\\
+32 & yes & 1e-04 & 32.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000]\\
+32 & yes & 1e-05 & 32.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000]\\
+32 & yes & 1e-06 & 32.000 & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000]\\
+128 & no & 1e-02 & 44.000 & 0.710 [0.710, 0.710] & 0.074 [0.074, 0.074]\\
+128 & no & 1e-03 & 45.000 & 0.704 [0.704, 0.704] & 0.068 [0.068, 0.068]\\
+128 & no & 1e-04 & 45.000 & 0.704 [0.704, 0.704] & 0.068 [0.068, 0.068]\\
+128 & no & 1e-05 & 45.000 & 0.704 [0.704, 0.704] & 0.068 [0.068, 0.068]\\
+128 & no & 1e-06 & 45.000 & 0.704 [0.704, 0.704] & 0.068 [0.068, 0.068]\\
+128 & yes & 1e-02 & 67.000 & 0.562 [0.551, 0.574] & 0.039 [0.037, 0.043]\\
+128 & yes & 1e-03 & 69.000 & 0.548 [0.532, 0.562] & 0.035 [0.031, 0.040]\\
+128 & yes & 1e-04 & 69.000 & 0.548 [0.532, 0.562] & 0.035 [0.031, 0.040]\\
+128 & yes & 1e-05 & 69.000 & 0.548 [0.532, 0.562] & 0.035 [0.031, 0.040]\\
+128 & yes & 1e-06 & 69.000 & 0.548 [0.532, 0.562] & 0.035 [0.031, 0.040]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+\FloatBarrier
+\Needspace{7\baselineskip}\section{Ensembles, acquisition and costs}
+
+\begin{table}[htbp]\centering\small\caption{Five-member ensemble summaries, five outer datasets per row. Fitting times sum member wall-clock durations and exclude acquisition overhead.}\sbox{\tablebox}{\begin{tabular}{lllll}\toprule Source & Design & Stress error & Coverage at .95 & Median seconds\\\midrule
+Localized & initial & 0.605 [0.407, 0.712] & 0.653 [0.104, 0.751] & 193.169\\
+Localized & ensemble & 0.328 [0.286, 0.507] & 0.840 [0.463, 0.910] & 192.861\\
+Localized & linear32 & 0.361 [0.266, 0.746] & 0.667 [0.503, 0.841] & 178.543\\
+Localized & linear128 & 0.264 [0.249, 0.496] & 0.800 [0.580, 0.900] & 200.557\\
+Localized & random & 0.451 [0.298, 0.553] & 0.750 [0.483, 0.927] & 227.191\\
+Reduced smoothness & initial & 0.421 [0.345, 0.476] & 0.742 [0.231, 0.835] & 230.735\\
+Reduced smoothness & ensemble & 0.381 [0.173, 0.455] & 0.557 [0.331, 0.839] & 242.957\\
+Reduced smoothness & linear32 & 0.319 [0.200, 0.379] & 0.713 [0.532, 0.819] & 249.094\\
+Reduced smoothness & linear128 & 0.296 [0.181, 0.372] & 0.616 [0.413, 0.935] & 237.370\\
+Reduced smoothness & random & 0.345 [0.256, 0.493] & 0.704 [0.600, 0.836] & 156.392\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.92\linewidth]{figures/stress_intervals.pdf}\caption{Initial ensemble predictions for the first declared seed, 17, along the middle row of the offset evaluation grid ($y=-0.007647$). The shaded region is the uncalibrated nominal 95\% initialization-spread interval. Arrays for all five seeds and all design rules are supplied.}\label{fig:stress_intervals}\end{figure}
+
+\begin{table}[htbp]\centering\small\caption{Localized: linear reconstructions on exactly the acquired datasets.}\sbox{\tablebox}{\begin{tabular}{lllllll}\toprule Design & SF32 & TE32 & TA32 & SF128 & TE128 & TA128\\\midrule
+ensemble & 0.632 [0.589, 0.685] & 1.000 [0.716, 1.000] & 0.680 [0.641, 0.716] & 0.518 [0.339, 0.746] & 1.000 [0.995, 1.000] & 0.614 [0.474, 0.951]\\
+linear32 & 0.637 [0.606, 0.716] & 1.000 [0.746, 1.000] & 0.682 [0.572, 0.950] & 0.505 [0.377, 0.596] & 1.000 [0.999, 1.000] & 0.538 [0.477, 0.833]\\
+linear128 & 0.635 [0.582, 0.698] & 1.000 [0.733, 1.000] & 0.658 [0.640, 0.755] & 0.510 [0.371, 1.030] & 1.000 [0.999, 1.000] & 0.490 [0.428, 0.833]\\
+random & 0.687 [0.615, 0.759] & 1.000 [0.765, 1.000] & 0.763 [0.631, 0.951] & 0.525 [0.285, 1.232] & 1.000 [0.999, 1.000] & 0.837 [0.476, 0.989]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Reduced smoothness: linear reconstructions on exactly the acquired datasets.}\sbox{\tablebox}{\begin{tabular}{lllllll}\toprule Design & SF32 & TE32 & TA32 & SF128 & TE128 & TA128\\\midrule
+ensemble & 0.472 [0.345, 0.886] & 0.994 [0.725, 0.995] & 0.818 [0.712, 0.923] & 0.548 [0.406, 0.789] & 1.001 [0.951, 1.479] & 0.757 [0.606, 1.102]\\
+linear32 & 0.335 [0.249, 0.522] & 0.993 [0.990, 0.996] & 0.563 [0.350, 0.794] & 0.486 [0.356, 1.094] & 0.954 [0.858, 1.005] & 0.695 [0.621, 0.819]\\
+linear128 & 0.383 [0.294, 0.671] & 0.994 [0.992, 0.996] & 0.776 [0.432, 0.884] & 0.506 [0.414, 0.780] & 0.950 [0.890, 1.006] & 0.676 [0.536, 0.814]\\
+random & 0.455 [0.333, 0.700] & 0.995 [0.992, 0.997] & 0.831 [0.673, 1.980] & 0.773 [0.464, 1.417] & 0.981 [0.761, 1.018] & 1.044 [0.624, 1.244]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+\FloatBarrier
+\Needspace{7\baselineskip}\section{Mathematical checks and response refinement}
+The Eq.~(3) residual is 5.551e-17; the maximum manufactured-solution error is 2.695e-13; the independent finite-difference gradient discrepancy is 9.443e-15. All checks pass their documented tolerances. The response study includes 2295 predictions, with maximum final relative change 0.009534 and 0 at or above 0.01.
+
+\begin{table}[htbp]\centering\small\caption{Adaptive refinement allocation. Changes are normalized by the independent reference stress norm.}\sbox{\tablebox}{\begin{tabular}{lll}\toprule Final response order & Endpoints & Maximum last change\\\midrule
+28 & 2226 & 0.009534\\
+40 & 18 & 0.006839\\
+56 & 43 & 0.008364\\
+64 & 8 & 0.002308\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Acquired stress-component residuals, normalized by the fixed observation scale. Displacement components are excluded from this diagnostic. The complete data-fit loss includes both displacement and Nye components.}\sbox{\tablebox}{\begin{tabular}{llll}\toprule Source & Training order & Training response RMSE & Refined response RMSE\\\midrule
+Smooth & 6 & 0.012 [0.009, 0.017] & 0.012 [0.009, 0.016]\\
+Smooth & 10 & 0.011 [0.010, 0.017] & 0.011 [0.010, 0.017]\\
+Localized & 6 & 0.032 [0.031, 0.046] & 0.048 [0.041, 0.071]\\
+Localized & 10 & 0.026 [0.018, 0.132] & 0.028 [0.021, 0.139]\\
+Reduced smoothness & 6 & 0.010 [0.009, 0.013] & 0.010 [0.009, 0.013]\\
+Reduced smoothness & 10 & 0.010 [0.009, 0.013] & 0.010 [0.009, 0.013]\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Observation-generator sensitivity. Field discrepancy is relative to refined defect stress; sensor bias uses normalized stress units and all nine mechanical sites. Synthetic noise standard deviation is 0.01 in these units.}\sbox{\tablebox}{\begin{tabular}{llll}\toprule Source & Reference order & Order-12 field discrepancy & Sensor bias RMSE\\\midrule
+Smooth & 56 & 0.000094 & 0.000005\\
+Localized & 64 & 0.000657 & 0.000217\\
+Reduced smoothness & 40 & 0.001460 & 0.000081\\
+Shift A & 28 & 0.001507 & 0.000057\\
+Shift B & 28 & 0.003691 & 0.000064\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Source-energy quadrature compared with the 48-by-48 rule. This is a regularizer diagnostic, distinct from the stress-response refinement criterion.}\sbox{\tablebox}{\begin{tabular}{llll}\toprule Fitting rule & Neural fits & Above 1 percent & Maximum relative change\\\midrule
+12 by 12 & 600 & 73 & 0.965869\\
+24 by 24 & 75 & 2 & 0.549937\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Every remaining source-metric sensitivity above 1\% after common 24-by-24 fitting. Here $q_\alpha$ is the number of Gauss points per axis in the source metric. These fits are retained in all paired comparisons.}\sbox{\tablebox}{\begin{tabular}{lllll}\toprule Source & Seed & $m$ & Source rule / coupling & Relative change\\\midrule
+Localized & 17 & 10 & $q_\alpha=24,\kappa=2$ & 0.549937\\
+Localized & 59 & 10 & $q_\alpha=24,\kappa=1$ & 0.010492\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Costs of the source-metric refinement experiment. Neural counts include the kinematic controls; per-fit times exclude common operator construction.}\sbox{\tablebox}{\begin{tabular}{lllll}\toprule Estimator & Additional fits & Median seconds & Summed seconds & Non-finite\\\midrule
+PINN & 75 & 17.759 & 1314.325 & 0\\
+SF32 & 30 & 0.000 & 0.011 & 0\\
+TE32 & 30 & 0.000 & 0.012 & 0\\
+TA32 & 30 & 0.000 & 0.012 & 0\\
+SF128 & 30 & 0.002 & 0.051 & 0\\
+TE128 & 30 & 0.002 & 0.050 & 0\\
+TA128 & 30 & 0.002 & 0.049 & 0\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[htbp]\centering\small\caption{Common source-metric refinement, all seven estimators and all five seeds. Elastic training order remains 6.}\sbox{\tablebox}{\begin{tabular}{lllll}\toprule Source & $m$ & Estimator & Metric 24 minus 12 & Metric 24 lower\\\midrule
+Smooth & 10 & PINN & 0.001 [-0.009, 0.002] & 2/5\\
+Smooth & 10 & SF32 & 0.000 [-0.000, 0.000] & 1/5\\
+Smooth & 10 & TE32 & 0.000 [-0.000, 0.000] & 1/5\\
+Smooth & 10 & TA32 & -0.000 [-0.000, 0.000] & 3/5\\
+Smooth & 10 & SF128 & -0.000 [-0.000, -0.000] & 5/5\\
+Smooth & 10 & TE128 & 0.000 [0.000, 0.000] & 0/5\\
+Smooth & 10 & TA128 & 0.000 [-0.000, 0.000] & 2/5\\
+Smooth & 45 & PINN & -0.001 [-0.006, 0.001] & 4/5\\
+Smooth & 45 & SF32 & -0.000 [-0.000, 0.000] & 3/5\\
+Smooth & 45 & TE32 & -0.000 [-0.000, 0.000] & 3/5\\
+Smooth & 45 & TA32 & -0.000 [-0.000, 0.000] & 4/5\\
+Smooth & 45 & SF128 & -0.000 [-0.000, 0.000] & 4/5\\
+Smooth & 45 & TE128 & -0.000 [-0.000, 0.000] & 4/5\\
+Smooth & 45 & TA128 & 0.000 [-0.000, 0.000] & 2/5\\
+Localized & 10 & PINN & -0.005 [-0.062, 0.005] & 3/5\\
+Localized & 10 & SF32 & 0.000 [0.000, 0.000] & 0/5\\
+Localized & 10 & TE32 & 0.000 [0.000, 0.000] & 0/5\\
+Localized & 10 & TA32 & -0.000 [-0.000, 0.000] & 3/5\\
+Localized & 10 & SF128 & 0.000 [-0.000, 0.000] & 1/5\\
+Localized & 10 & TE128 & -0.000 [-0.000, 0.000] & 3/5\\
+Localized & 10 & TA128 & 0.000 [-0.000, 0.000] & 2/5\\
+Localized & 45 & PINN & 0.001 [-0.000, 0.004] & 1/5\\
+Localized & 45 & SF32 & 0.000 [0.000, 0.000] & 0/5\\
+Localized & 45 & TE32 & 0.000 [0.000, 0.000] & 0/5\\
+Localized & 45 & TA32 & 0.000 [0.000, 0.000] & 0/5\\
+Localized & 45 & SF128 & 0.000 [-0.000, 0.000] & 2/5\\
+Localized & 45 & TE128 & -0.000 [-0.000, 0.000] & 4/5\\
+Localized & 45 & TA128 & -0.000 [-0.000, 0.000] & 3/5\\
+Reduced smoothness & 10 & PINN & 0.000 [-0.010, 0.001] & 2/5\\
+Reduced smoothness & 10 & SF32 & 0.000 [-0.000, 0.000] & 1/5\\
+Reduced smoothness & 10 & TE32 & 0.000 [-0.000, 0.000] & 1/5\\
+Reduced smoothness & 10 & TA32 & -0.000 [-0.000, 0.000] & 3/5\\
+Reduced smoothness & 10 & SF128 & 0.000 [-0.000, 0.000] & 2/5\\
+Reduced smoothness & 10 & TE128 & 0.000 [-0.000, 0.000] & 1/5\\
+Reduced smoothness & 10 & TA128 & -0.000 [-0.000, 0.000] & 4/5\\
+Reduced smoothness & 45 & PINN & -0.000 [-0.001, 0.000] & 4/5\\
+Reduced smoothness & 45 & SF32 & 0.000 [-0.000, 0.000] & 1/5\\
+Reduced smoothness & 45 & TE32 & -0.000 [-0.000, 0.000] & 4/5\\
+Reduced smoothness & 45 & TA32 & 0.000 [-0.000, 0.000] & 2/5\\
+Reduced smoothness & 45 & SF128 & -0.000 [-0.000, -0.000] & 5/5\\
+Reduced smoothness & 45 & TE128 & -0.000 [-0.000, 0.000] & 4/5\\
+Reduced smoothness & 45 & TA128 & -0.000 [-0.000, 0.000] & 4/5\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+\FloatBarrier
+
+\begin{table}[H]\centering\small\caption{Kinematic controls with the common 24-by-24 source metric, ten mechanical scalars and Nye data.}\sbox{\tablebox}{\begin{tabular}{llll}\toprule Source & Perturbation & Perturbed minus correct & Perturbed lower\\\midrule
+Smooth & $\kappa=-1$ & 0.664 [0.194, 0.783] & 0/5\\
+Smooth & $\kappa=0.5$ & 0.113 [0.087, 0.337] & 0/5\\
+Smooth & $\kappa=2$ & 0.524 [0.167, 0.670] & 0/5\\
+Localized & $\kappa=-1$ & 0.459 [0.067, 0.546] & 0/5\\
+Localized & $\kappa=0.5$ & 0.083 [-0.060, 0.541] & 1/5\\
+Localized & $\kappa=2$ & 0.215 [-0.049, 0.836] & 1/5\\
+Reduced smoothness & $\kappa=-1$ & 0.484 [0.398, 0.561] & 0/5\\
+Reduced smoothness & $\kappa=0.5$ & 0.209 [0.021, 0.284] & 0/5\\
+Reduced smoothness & $\kappa=2$ & -0.053 [-0.198, 0.351] & 3/5\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+The measured environment uses 12th Gen Intel(R) Core(TM) i9-12900H, 20 logical processors, one numerical thread per worker and four workers per training stage. Python 3.14.6, NumPy 2.5.1, SciPy 1.18.0 and PyTorch 2.13.0+cpu were used. The primary and ensemble campaigns ran concurrently; operator construction and validation also overlapped. The common-24x24 source-metric controls ran afterward with four workers. Stored per-fit durations are wall-clock timings under the recorded schedule.
+
+\begin{table}[htbp]\centering\small\caption{Separately measured construction costs on the same CPU environment. Per-fit timings exclude these reusable operators.}\sbox{\tablebox}{\begin{tabular}{llll}\toprule Component & Order & Dimension & Seconds\\\midrule
+shared\_training\_solver & 6 & -- & 0.057\\
+linear\_basis\_and\_three\_priors & 6 & 32 & 1.591\\
+linear\_basis\_and\_three\_priors & 6 & 128 & 11.264\\
+shared\_training\_solver & 10 & -- & 2.159\\
+linear\_basis\_and\_three\_priors & 10 & 32 & 1.601\\
+linear\_basis\_and\_three\_priors & 10 & 128 & 11.182\\
+refined stress operator & 20 & -- & 2.381\\
+refined stress operator & 28 & -- & 8.892\\
+refined stress operator & 40 & -- & 61.108\\
+refined stress operator & 56 & -- & 361.722\\
+refined stress operator & 64 & -- & 752.059\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\FloatBarrier
+{\footnotesize
+
+\begin{longtable}{llllll}\caption{Every endpoint advanced above order 28. Ensemble groups advance together if any member exceeds the threshold.}\\
+\toprule Source & Seed & $m$ & Estimator / variant & Order & Change\\\midrule\endfirsthead\toprule Source & Seed & $m$ & Estimator / variant & Order & Change\\\midrule\endhead
+Localized & 17 & 10 & PINN/$\kappa=2$ & 56 & 0.008364\\
+Localized & 17 & 10 & PINN/$\kappa=2$ & 64 & 0.001397\\
+Localized & 29 & 10 & PINN/$\kappa=-1$ & 40 & 0.006359\\
+Localized & 29 & 10 & PINN/$\kappa=-1$ & 40 & 0.005660\\
+Localized & 43 & 10 & PINN/$\kappa=2$ & 56 & 0.005789\\
+Localized & 43 & 10 & PINN/$\kappa=2$ & 64 & 0.002027\\
+Localized & 43 & 10 & PINN/$\kappa=0.5$ & 56 & 0.003964\\
+Localized & 43 & 5 & PINN/Full & 40 & 0.001487\\
+Localized & 59 & 10 & PINN/Full & 40 & 0.003650\\
+Localized & 59 & 10 & PINN/No CRE & 40 & 0.003635\\
+Localized & 59 & 10 & PINN/$\kappa=0.5$ & 40 & 0.004040\\
+Localized & 71 & 10 & PINN/Full & 40 & 0.006839\\
+Localized & 71 & 10 & PINN/$\kappa=0.5$ & 56 & 0.003158\\
+Localized & 71 & 10 & PINN/Full & 56 & 0.007326\\
+Localized & 71 & 10 & PINN/No CRE & 56 & 0.007367\\
+Localized & 71 & 45 & PINN/Full & 40 & 0.003207\\
+Reduced smoothness & 43 & 10 & PINN/$\kappa=0.5$ & 40 & 0.003253\\
+Reduced smoothness & 43 & 10 & PINN/$\kappa=0.5$ & 40 & 0.002395\\
+Smooth & 17 & 10 & PINN/$\kappa=-1$ & 56 & 0.004399\\
+Smooth & 29 & 10 & PINN/Full & 40 & 0.002238\\
+Smooth & 29 & 10 & PINN/No CRE & 40 & 0.001545\\
+Smooth & 29 & 10 & PINN/$\kappa=0.5$ & 40 & 0.002785\\
+Smooth & 43 & 10 & PINN/$\kappa=2$ & 40 & 0.001672\\
+Smooth & 43 & 10 & PINN/$\kappa=2$ & 40 & 0.002551\\
+Smooth & 43 & 10 & PINN/Width 24 & 56 & 0.005800\\
+Localized & 29 & 15 & random member 1 & 56 & 0.000001\\
+Localized & 29 & 15 & random member 2 & 56 & 0.000000\\
+Localized & 29 & 15 & random member 3 & 56 & 0.000000\\
+Localized & 29 & 15 & random member 4 & 56 & 0.000000\\
+Localized & 29 & 15 & random member 5 & 56 & 0.002043\\
+Localized & 43 & 15 & ensemble member 1 & 56 & 0.006665\\
+Localized & 43 & 15 & ensemble member 2 & 56 & 0.000000\\
+Localized & 43 & 15 & ensemble member 3 & 56 & 0.000000\\
+Localized & 43 & 15 & ensemble member 4 & 56 & 0.000010\\
+Localized & 43 & 15 & ensemble member 5 & 56 & 0.000000\\
+Localized & 43 & 15 & linear128 member 1 & 56 & 0.006518\\
+Localized & 43 & 15 & linear128 member 2 & 56 & 0.000000\\
+Localized & 43 & 15 & linear128 member 3 & 56 & 0.002228\\
+Localized & 43 & 15 & linear128 member 4 & 56 & 0.003390\\
+Localized & 43 & 15 & linear128 member 5 & 56 & 0.001159\\
+Localized & 43 & 15 & random member 1 & 56 & 0.007187\\
+Localized & 43 & 15 & random member 2 & 56 & 0.000000\\
+Localized & 43 & 15 & random member 3 & 56 & 0.002066\\
+Localized & 43 & 15 & random member 4 & 56 & 0.002822\\
+Localized & 43 & 15 & random member 5 & 56 & 0.002964\\
+Localized & 71 & 15 & ensemble member 1 & 64 & 0.000000\\
+Localized & 71 & 15 & ensemble member 2 & 64 & 0.001160\\
+Localized & 71 & 15 & ensemble member 3 & 64 & 0.000663\\
+Localized & 71 & 15 & ensemble member 4 & 64 & 0.000000\\
+Localized & 71 & 15 & ensemble member 5 & 64 & 0.000043\\
+Localized & 71 & 10 & initial member 1 & 56 & 0.000000\\
+Localized & 71 & 10 & initial member 2 & 56 & 0.000000\\
+Localized & 71 & 10 & initial member 3 & 56 & 0.000001\\
+Localized & 71 & 10 & initial member 4 & 56 & 0.008166\\
+Localized & 71 & 10 & initial member 5 & 56 & 0.000000\\
+Localized & 71 & 15 & linear32 member 1 & 56 & 0.003540\\
+Localized & 71 & 15 & linear32 member 2 & 56 & 0.000000\\
+Localized & 71 & 15 & linear32 member 3 & 56 & 0.004708\\
+Localized & 71 & 15 & linear32 member 4 & 56 & 0.000000\\
+Localized & 71 & 15 & linear32 member 5 & 56 & 0.000000\\
+Localized & 71 & 15 & random member 1 & 56 & 0.000000\\
+Localized & 71 & 15 & random member 2 & 56 & 0.000001\\
+Localized & 71 & 15 & random member 3 & 56 & 0.007924\\
+Localized & 71 & 15 & random member 4 & 56 & 0.000000\\
+Localized & 71 & 15 & random member 5 & 56 & 0.000602\\
+Localized & 17 & 10 & PINN/$q_\alpha=24,\kappa=2$ & 64 & 0.002308\\
+Localized & 43 & 10 & PINN/$q_\alpha=24,\kappa=2$ & 40 & 0.002544\\
+Localized & 59 & 10 & PINN/$q_\alpha=24,\kappa=1$ & 40 & 0.002272\\
+Reduced smoothness & 43 & 10 & PINN/$q_\alpha=24,\kappa=0.5$ & 40 & 0.002068\\
+\bottomrule\end{longtable}
+}
+\FloatBarrier
+\Needspace{7\baselineskip}\section{Extended training budgets B2 and B3}
+The training-budget comparison in the main text uses the same 114 selected settings at B1, B2 and B3. Each budget is a measured endpoint, not a claim that optimization or the elastic response has converged. In the published protocol, B1 uses 150/300 Adam candidate/refit steps with an initial strong-Wolfe L-BFGS limit of 25 iterations; B2 uses 450/900 and 100; B3 uses 1500/3000 and 500. The two checks below are independent of one another and of the five-seed statistical intervals in main Table 8.
+
+Response refinement is a numerical check on the elastic stress field. Adaptive response orders are $20$, $28$, $40$, $56$ and $64$. The successive relative change is the weighted Euclidean norm of the adjacent-order stress difference, with tensor weights $(1,1,2)$, divided by the same weighted norm of an independently evaluated true stress field at the current order. An endpoint passes when that change is strictly less than $0.01$. This is not a statement of statistical accuracy. It is also distinct from the baseline $2295$-prediction refinement study in Section S9, which does not include the B2/B3 records.
+
+Optimizer-stability confirmation is a separate fitting check. A stored fit is counted as confirmed if it records a stability pass, or if it reaches an optimizer-tolerance exit together with a trailing 50-accepted-step plateau (relative change at most $1\%$). An endpoint is all-fits stability-confirmed only when every candidate and the final refit satisfies that rule. For B3, the published summaries prefer a state-preserving L-BFGS continuation, when one exists and is marked complete, that continues the same optimizer state in rounds of 500 iterations with at most 1000 rounds. Fresh-memory stability trials are retained only as diagnostics and are excluded from the primary budget summaries.
+
+\begin{table}[htbp]\centering\small\caption{Independent numerical checks on the 114 selected training-budget settings. Response-refinement failure means a terminal successive stress change of at least $0.01$. All-fits stability confirmation requires every candidate and the final refit to meet the stored optimizer-stability rule. The main-table cohort is the 30 settings at $m=45$ with Nye observations that appear in main Table 8. These counts are not convergence claims.}\sbox{\tablebox}{\begin{tabular}{lcccc}\toprule Budget & Endpoints & Response-refinement failures & All-fits stability confirmed & Main-table refinement failures\\\midrule
+B1 & 114 & 0 & 4 & 0/30\\
+B2 & 114 & 0 & 12 & 0/30\\
+B3 & 114 & 15 & 114 & 3/30\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+None of the 114 B2 endpoints failed the terminal response-refinement check. However, 102 of those 114 endpoints, including all 30 main-table endpoints, were not all-fits stability-confirmed. B2 therefore cannot be described as comprehensively converged. At B3, 15 of 114 endpoints failed the terminal response-refinement check, including 3 of the 30 main-table endpoints; all 15, and all 114 B3 endpoints, were all-fits stability-confirmed. The three main-table failures are the order-6, $m=45$, Nye, full-variant cases on the localized source at seeds 29 and 43 and on the reduced-smoothness source at seed 17; they are marked by daggers in main Table 8. Their retained stress errors are $0.419509$, $1.141404$ and $4.680264$. Fourteen of the fifteen B3 summaries use the state-preserving continuation records; the $m=5$ case on the localized source, seed 71, order 6, uses the original B3 result directory. Table~\ref{tab:b3responsefail} lists all 15 cases. All were evaluated at response order 64.
+
+\begin{table}[htbp]\centering\small\caption{All B3 endpoints among the 114 selected settings whose terminal successive response change was at least $0.01$. A dagger marks the three main-table cases. All 15 endpoints are all-fits stability-confirmed. Reduced smoothness is the source labelled nonsmooth in the saved records.}\label{tab:b3responsefail}\sbox{\tablebox}{\begin{tabular}{lrrrlrrr}\toprule Source & Seed & $m$ & Order & Variant & Response change & Eval.\ order & Stress error\\\midrule
+Localized & 17 & 10 & 10 & full & 0.015294 & 64 & 0.786960\\
+Localized & 17 & 10 & 6 & full & 0.015376 & 64 & 0.608597\\
+Localized & 17 & 10 & 6 & scale double & 0.014039 & 64 & 0.637228\\
+Localized & 17 & 10 & 6 & wide & 0.025203 & 64 & 0.868172\\
+Localized & 29 & 10 & 10 & full & 0.011190 & 64 & 0.665185\\
+Localized & 29 & 10 & 6 & scale half & 0.038287 & 64 & 1.287177\\
+Localized & 29 & 10 & 6 & sign flip & 0.014089 & 64 & 0.886301\\
+Localized$^{\dagger}$ & 29 & 45 & 6 & full & 0.049441 & 64 & 0.419509\\
+Localized$^{\dagger}$ & 43 & 45 & 6 & full & 0.276939 & 64 & 1.141404\\
+Localized & 59 & 10 & 6 & scale half & 0.030727 & 64 & 1.571630\\
+Localized & 59 & 10 & 6 & sign flip & 0.012282 & 64 & 0.951241\\
+Localized & 71 & 10 & 6 & no CRE & 0.018353 & 64 & 1.129762\\
+Localized & 71 & 10 & 6 & scale double & 0.013292 & 64 & 0.595034\\
+Localized & 71 & 5 & 6 & full & 0.014685 & 64 & 0.974537\\
+Reduced smoothness$^{\dagger}$ & 17 & 45 & 6 & full & 1.301839 & 64 & 4.680264\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\Needspace{7\baselineskip}\section{Reconstruction cases and residual diagnostics}
+The main-text reconstruction and residual figures use final refined stress arrays. Case selection is a post-evaluation illustration and does not alter training, hyperparameter selection or the complete five-seed summaries. The following table includes all five candidates in each selection group. The minimum and maximum at $m=45$ and the maximum at reduced-smoothness $m=5$ are shown. Ties use ascending seed.
+
+\begin{table}[H]\centering\small\caption{Complete candidate ordering for the reconstruction panels.}\sbox{\tablebox}{\begin{tabular}{llllll}\toprule Source & $m$ & Rank & Seed & Final order & Stress error\\\midrule
+Smooth & 45 & 1 & 17 & 28 & 0.125746\\
+Smooth & 45 & 2 & 43 & 28 & 0.139921\\
+Smooth & 45 & 3 & 59 & 28 & 0.140102\\
+Smooth & 45 & 4 & 71 & 28 & 0.141150\\
+Smooth & 45 & 5 & 29 & 28 & 0.151311\\
+Localized & 45 & 1 & 59 & 28 & 0.110675\\
+Localized & 45 & 2 & 17 & 28 & 0.134345\\
+Localized & 45 & 3 & 29 & 28 & 0.141146\\
+Localized & 45 & 4 & 71 & 28 & 0.172351\\
+Localized & 45 & 5 & 43 & 28 & 0.283427\\
+Reduced smoothness & 45 & 1 & 17 & 28 & 0.148904\\
+Reduced smoothness & 45 & 2 & 29 & 28 & 0.163545\\
+Reduced smoothness & 45 & 3 & 71 & 28 & 0.177405\\
+Reduced smoothness & 45 & 4 & 59 & 28 & 0.186673\\
+Reduced smoothness & 45 & 5 & 43 & 28 & 0.327206\\
+Reduced smoothness & 5 & 1 & 29 & 28 & 0.332208\\
+Reduced smoothness & 5 & 2 & 59 & 28 & 0.504225\\
+Reduced smoothness & 5 & 3 & 17 & 28 & 0.510803\\
+Reduced smoothness & 5 & 4 & 71 & 28 & 0.660996\\
+Reduced smoothness & 5 & 5 & 43 & 28 & 0.733936\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+
+\begin{table}[H]\centering\small\caption{Residuals have distinct fitting roles: all-data residual after refit, and held-out selection score before refit. Neither is an independent test score of the final refitted model.}\sbox{\tablebox}{\begin{tabular}{llll}\toprule Case & Seed & All-data MSE & Selected-candidate validation MSE\\\midrule
+L1 & 17 & 2.022e-04 & 1.957e-03\\
+L2 & 59 & 7.544e-04 & 4.302e-02\\
+L3 & 17 & 1.710e-04 & 4.035e-04\\
+H1 & 29 & 1.745e-04 & 2.775e-03\\
+H2 & 43 & 1.287e-03 & 2.028e-02\\
+H3 & 43 & 1.216e-03 & 1.779e-04\\
+B5 & 43 & 1.862e-05 & -- (fixed)\\
+\bottomrule\end{tabular}}\ifdim\wd\tablebox>\linewidth\resizebox{\linewidth}{!}{\usebox{\tablebox}}\else\usebox{\tablebox}\fi\end{table}
+The stress error map is the weighted norm of the tensor difference, rather than the difference between two tensor magnitudes. Incompatibility comes from saved automatic derivatives and does not depend on the elastic response order. The residual scatter includes every primary order-6 PINN fit at $m=5,10,20,45$, with both Nye branches (120 fits). It separates 30 fixed-regularization fits from 90 fits with spatial selection. The selected-candidate scores are minima over the six regularization candidates. They are used for selection and should be interpreted accordingly.
+\Needspace{7\baselineskip}\section{Reproduction and author completion}
+The supplied command rebuilds the tables and figures from the saved numerical arrays, with a separate option for full retraining into a new directory. The output directory may contain its validation subdirectory before mathematical checks run. Each stage records completion; resumed training checks the corresponding output records. The package includes source-generation formulas, random seeds, observation coordinates, candidate scores, model states, raw predictions and response-refinement histories. The manifest provides SHA-256 hashes. The author has confirmed review of the content. \Needspace{4\baselineskip}The reproducibility package is available in the GitHub repository
+{\def\UrlBreaks{\do-\do/}%
+\begin{flushleft}
+\url{https://github.com/fobbin255/Defect-Stress-Reconstruction-FromSparseNyeAndMechanicalObservations-AccuracyAndTargetIdentifiability}.
+\end{flushleft}}
+\end{document}
