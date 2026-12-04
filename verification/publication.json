@@ -242,32 +242,36 @@
       "drawing_stream_equal": true,
       "text_equal": true,
       "drawing_operator_sequence_equal": true,
-      "reference_sha256": "3fa6a281580b9b5c1a070f23b5d417fa9c830d6d3b6b0beeb96225099a1269e9",
-      "rebuilt_sha256": "3fa6a281580b9b5c1a070f23b5d417fa9c830d6d3b6b0beeb96225099a1269e9"
+      "reference_sha256": "8199a6cf53a17b50b6115b3dc10ce714d8932cd30ed01dad2ac11ebd7c2d2ec4",
+      "rebuilt_sha256": "8199a6cf53a17b50b6115b3dc10ce714d8932cd30ed01dad2ac11ebd7c2d2ec4",
+      "matching_field_rasters": 12
     },
     "main/figures/source_lower.pdf": {
       "pdf_sha256_equal": true,
       "drawing_stream_equal": true,
       "text_equal": true,
       "drawing_operator_sequence_equal": true,
-      "reference_sha256": "d0c54930a26def17103cc2cf16b1b9db2b8226e9d6b580886b93e4e59190337a",
-      "rebuilt_sha256": "d0c54930a26def17103cc2cf16b1b9db2b8226e9d6b580886b93e4e59190337a"
+      "reference_sha256": "e4a4577a8729d89ae80f84b4edec22ba5f879dc2eac56ea64907788505e7fed2",
+      "rebuilt_sha256": "e4a4577a8729d89ae80f84b4edec22ba5f879dc2eac56ea64907788505e7fed2",
+      "matching_field_rasters": 18
     },
     "main/figures/reconstruction_cases_higher.pdf": {
       "pdf_sha256_equal": true,
       "drawing_stream_equal": true,
       "text_equal": true,
       "drawing_operator_sequence_equal": true,
-      "reference_sha256": "d6994b8f2ed77beab583019ccff2c4f3d31eb76fe555a114d733675424e62ff1",
-      "rebuilt_sha256": "d6994b8f2ed77beab583019ccff2c4f3d31eb76fe555a114d733675424e62ff1"
+      "reference_sha256": "ca765a20d86a290fe86e5034136375b3b5d4e22cca8b838c2f11915235002e58",
+      "rebuilt_sha256": "ca765a20d86a290fe86e5034136375b3b5d4e22cca8b838c2f11915235002e58",
+      "matching_field_rasters": 16
     },
     "main/figures/source_higher.pdf": {
       "pdf_sha256_equal": true,
       "drawing_stream_equal": true,
       "text_equal": true,
       "drawing_operator_sequence_equal": true,
-      "reference_sha256": "928ba59a42ae34e153ceccfea79eeff43fe95d89c4d097b07abf66142095893e",
-      "rebuilt_sha256": "928ba59a42ae34e153ceccfea79eeff43fe95d89c4d097b07abf66142095893e"
+      "reference_sha256": "a73f53f91ba081309bb01eda0b5ded730b7d500021a99b6d35286bf833dad0ff",
+      "rebuilt_sha256": "a73f53f91ba081309bb01eda0b5ded730b7d500021a99b6d35286bf833dad0ff",
+      "matching_field_rasters": 24
     },
     "main/figures/fit_vs_field_error.pdf": {
       "pdf_sha256_equal": true,
@@ -379,8 +383,8 @@
         "maximum_interval_endpoint": 0.4752148110529354
       }
     ],
-    "identical_reference_graphics_stream_in_manuscript_page": 13,
-    "rebuilt_graphics_stream_in_manuscript_page": 13
+    "identical_reference_graphics_stream_in_manuscript_page": 15,
+    "rebuilt_graphics_stream_in_manuscript_page": 15
   },
   "table8": {
     "number": 8,
@@ -388,7 +392,7 @@
     "matches_reference": true
   },
   "table8_pdf": {
-    "page": 15,
+    "page": 17,
     "groups": 6,
     "cells": 24,
     "statistics": 72,
@@ -409,7 +413,7 @@
   },
   "documents": {
     "main": {
-      "pages": 23,
+      "pages": 24,
       "normalized_page_text_equal": true
     },
     "supplement": {

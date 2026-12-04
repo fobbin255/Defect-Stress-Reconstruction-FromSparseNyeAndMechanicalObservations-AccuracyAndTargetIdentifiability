@@ -1,5 +1,7 @@
 """Compare rebuilt exhibits to final TeX/PDF, including vector coordinates in Figure 7."""
 import argparse
+from io import BytesIO
+from zipfile import ZipFile
 import hashlib
 import json
 from pathlib import Path
@@ -10,6 +12,15 @@ from pypdf import PdfReader
 REPO=Path(__file__).resolve().parent
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def field_rasters(page):
+    rasters = []
+    for item in page["/Resources"]["/XObject"].get_object().values():
+        image = item.get_object()
+        if image["/Subtype"] == "/Image":
+            rasters.append((int(image["/Width"]), int(image["/Height"]),
+                            hashlib.sha256(image.get_data()).hexdigest()))
+    return sorted(rasters)
 
 def figure7(path, records):
     page=PdfReader(path).pages[0]
@@ -97,10 +108,15 @@ def printed_table(pdf, tex):
     rows=[s for s in tex.splitlines() if re.match(r"(Smooth|Localized|Reduced smoothness) &",s)]
     assert len(rows)==6
     pages=PdfReader(pdf).pages
-    selected=[(i,unicodedata.normalize("NFKC",p.extract_text())) for i,p in enumerate(pages) if "Table 8:" in p.extract_text()]
-    assert len(selected)==1
-    i,text=selected[0]
-    table=text.split("Table 8:",1)[1]
+    caption = re.compile(r"Table8[.:]Training-budgetsensitivityofrelative")
+    selected = []
+    for i, page in enumerate(pages):
+        text = unicodedata.normalize("NFKC", page.extract_text())
+        text = re.sub(r"\s+", "", text)
+        match = caption.search(text)
+        if match:
+            selected.append((i, text[match.start():]))
+    (i, table), = selected
     norm=lambda s:re.sub(r"\s+","",s)
     for line in rows:
         flat=line.removesuffix(r"\\").replace(" & "," ").replace(r"$^{\dagger}$","†")
@@ -177,6 +193,12 @@ def main(out, submission, report_path, compiled=False):
         stream_equal=aa.get_contents().get_data()==bb.get_contents().get_data()
         blocks[name]=dict(pdf_sha256_equal=sha(a)==sha(b),drawing_stream_equal=stream_equal,text_equal=same_text,
             drawing_operator_sequence_equal=equal_ops,reference_sha256=sha(a),rebuilt_sha256=sha(b))
+        if Path(name).stem in {"source_lower", "source_higher", "reconstruction_cases_lower",
+                               "reconstruction_cases_higher"}:
+            reference_rasters = field_rasters(aa)
+            if not reference_rasters or reference_rasters != field_rasters(bb):
+                raise ValueError(f"Field raster dimensions or pixel data differ for {name}")
+            blocks[name]["matching_field_rasters"] = len(reference_rasters)
         if Path(name).stem in ("capacity","shifted_sources"):
             old,new=normalized_drawing(aa),normalized_drawing(bb)
             assert [k for k,_,_ in old]==[k for k,_,_ in new] and old
@@ -193,14 +215,27 @@ def main(out, submission, report_path, compiled=False):
     supplement_tex = (publication/"supplement/supplement.tex").read_text(encoding="utf8")
     original_checks = None
     if submission:
+        manifest = json.loads((expected/"submission_sha256.json").read_bytes())
+        documents = {
+            "manuscript/Main manuscript (PDF).pdf": "main",
+            "supplementary/Supplementary information (PDF).pdf": "supplement"
+        }
         originals = {}
-        for name, digest in json.loads((expected/"submission_sha256.json").read_bytes()).items():
-            path = submission/name
-            if sha(path) != digest:
-                raise ValueError(f"Submission checksum mismatch: {name}")
-            if path.suffix.lower() == ".pdf":
-                originals[Path(name).parent.name] = path
-        original_checks = printed_exhibits(originals["01_manuscript"], originals["02_supplement"],
+        def verify_members(read_member):
+            for name, digest in manifest.items():
+                content = read_member(name)
+                if hashlib.sha256(content).hexdigest() != digest:
+                    raise ValueError(f"Submission checksum mismatch: {name}")
+                if name in documents:
+                    originals[documents[name]] = BytesIO(content)
+        if submission.is_dir():
+            verify_members(lambda name: (submission/name).read_bytes())
+        else:
+            with ZipFile(submission) as archive:
+                if sorted(archive.namelist()) != sorted(manifest):
+                    raise ValueError("Submission archive member list mismatch")
+                verify_members(archive.read)
+        original_checks = printed_exhibits(originals["main"], originals["supplement"],
                                            ref_fig, table_tex, supplement_tex)
         page, results["table8_pdf"], results["supplement_budget_tables_pdf"] = original_checks
         results["figure7"]["identical_reference_graphics_stream_in_manuscript_page"] = page
@@ -222,7 +257,7 @@ def main(out, submission, report_path, compiled=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--out",required=True,type=Path,help="Completed saved-mode run")
-    p.add_argument("--submission",type=Path,help="Optional original desktop submission folder, for PDF checks")
+    p.add_argument("--submission",type=Path,help="Original submission ZIP or extracted directory, for PDF checks")
     p.add_argument("--report",required=True,type=Path)
     p.add_argument("--compiled", action="store_true", help="Compare both rebuilt PDFs after typesetting")
     a=p.parse_args()

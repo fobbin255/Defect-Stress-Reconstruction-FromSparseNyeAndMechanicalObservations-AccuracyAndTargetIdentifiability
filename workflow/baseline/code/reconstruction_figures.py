@@ -13,7 +13,10 @@ W=np.array([1.,1.,2.])
 def norm(x):return np.sqrt(np.sum(x*x*W,axis=-1))
 def load(r):return np.load(P/'response'/str(r['evaluation_order'])/(r['key']+'.npz'))
 def save(name):
-    plt.savefig(FIG/(name+'.pdf'),metadata={'CreationDate':None,'ModDate':None});plt.savefig(FIG/(name+'.png'),dpi=180);plt.close()
+    pdf_dpi = 600 if name in ('reconstruction_cases_lower', 'reconstruction_cases_higher') else None
+    plt.savefig(FIG/(name+'.pdf'), dpi=pdf_dpi, metadata={'CreationDate':None,'ModDate':None})
+    plt.savefig(FIG/(name+'.png'), dpi=180)
+    plt.close()
 def main():
     FIG.mkdir(parents=True,exist_ok=True)
     endpoints=json.loads((P/'response/endpoints.json').read_text())

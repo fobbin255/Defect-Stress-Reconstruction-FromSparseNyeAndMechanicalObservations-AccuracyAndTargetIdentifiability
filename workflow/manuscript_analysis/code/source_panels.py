@@ -87,7 +87,7 @@ def draw(rows, vectors, group):
                                "Vector error"][i], fontsize=10)
             bar = fig.colorbar(im, ax=ax, fraction=.051, pad=.025, ticks=[0, vmax/2, vmax], format="%.2g")
             bar.ax.tick_params(labelsize=8)
-    fig.savefig(ANALYSIS_ROOT / "paper" / "figures" / f"source_{group}.pdf", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(ANALYSIS_ROOT / "paper" / "figures" / f"source_{group}.pdf", dpi=600, metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

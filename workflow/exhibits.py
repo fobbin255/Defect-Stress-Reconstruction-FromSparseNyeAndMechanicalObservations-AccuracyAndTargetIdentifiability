@@ -100,7 +100,7 @@ def main(reference, mode):
             generated = ROOT / ("manuscript_analysis" if base.startswith("source_") else "baseline") / "paper/figures" / base
             shutil.copyfile(generated, folder / name)
             report["figure_files"].append(f"{edition}/{name}")
-    for filename in ["references.tex","elsarticle.cls"]:
+    for filename in ["references.bib", "SageV.bst", "sagej.cls", "sage-template-readme.txt"]:
         shutil.copyfile(reference / "main" / filename, root / "main" / filename)
     budget = read_text(ROOT/"manuscript_analysis/paper/budget_table.tex")
     expected = read_text(reference/"main/budget_table.tex")

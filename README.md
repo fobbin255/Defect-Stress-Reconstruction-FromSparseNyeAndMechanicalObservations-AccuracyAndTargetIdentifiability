@@ -2,7 +2,7 @@
 
 Companion code and synthetic data for *Defect-Stress Reconstruction from Sparse Nye and Mechanical Observations: Accuracy and Target Identifiability*, by Zihang Bin. The benchmark compares a physics-informed neural network with six regularized linear estimators for a two-dimensional isotropic problem.
 
-The [manuscript source](reference/main/manuscript.tex) and [supplement source](reference/supplement/supplement.tex) compile to 23 and 15 pages, respectively. The reference directories include the bibliography, document class and figures needed for typesetting. A rebuild writes its outputs to `publication/main/` and `publication/supplement/` in the output directory.
+The [manuscript source](reference/main/manuscript.tex) and [supplement source](reference/supplement/supplement.tex) compile to 24 and 15 pages, respectively. The reference directories include the BibTeX database, Sage Vancouver bibliography style, document class, table input and all 15 scientific figure files. The four field panels in Figures 3 and 4 are exported at 600 dpi. Repository filenames are stable; the TeX input paths correspond to those filenames. A rebuild writes its outputs to `publication/main/` and `publication/supplement/` in the output directory.
 
 ## Reproduce the published exhibits
 
@@ -59,9 +59,9 @@ python reproduce.py verify
 .\.plot-venv\Scripts\python verify_publication.py --out ../rebuilt --report ../rebuilt/pdf-comparison.json
 ```
 
-The first command verifies the distributed files. The second compares all 15 regenerated figures with the reference figures, including the plotted medians and interval bounds in Figure 7. After compiling both documents, add `--compiled` to check the text of all 38 pages against the recorded digests and verify the printed Figure 7 and Tables 8, S26 and S27. If you have the original submission folder, `--submission PATH_TO_SUBMISSION_FOLDER` also verifies its file hashes and checks the exhibits in those PDFs.
+The first command verifies the distributed files. The second compares all 15 regenerated figures with the reference figures, including the plotted medians and interval bounds in Figure 7. After compiling both documents, add `--compiled` to check the text of all 39 pages against the recorded digests and verify the printed Figure 7 and Tables 8, S26 and S27. If you have the submitted ZIP or its extracted directory, `--submission PATH_TO_SUBMISSION` also verifies its file hashes and checks the exhibits in those PDFs.
 
 For this five-seed design, the reported nominal 95% percentile interval for a median reaches the sample extrema. Fifteen of the 114 B3 settings, including three of the 30 main-table endpoints, missed the terminal response-refinement criterion. These settings and the affected Table 8 daggers are retained. The study uses synthetic observations throughout.
 
 
-This repository is released under the MIT License; see `LICENSE`.
+The research code and data are distributed under the MIT License; see `LICENSE`. The third-party SAGE class and BibTeX style are subject to their publisher’s terms; see [template notice](reference/main/sage-template-readme.txt).
